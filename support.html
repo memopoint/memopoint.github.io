@@ -1,14 +1,34 @@
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="en">
 <head>
+  <title>Support — MemoPoint</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>支持与反馈 — MemoPoint</title>
   <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="canonical" href="https://memopoint.github.io/support.html">
+  <link rel="alternate" hreflang="en" href="https://memopoint.github.io/support.html">
+  <link rel="alternate" hreflang="zh-hans" href="https://memopoint.github.io/zh-hans/support.html">
+  <link rel="alternate" hreflang="x-default" href="https://memopoint.github.io/support.html">
   <script>
+    // 语言：只在默认（英文）页面上按浏览器语言 / 上次的选择自动跳到对应版本；直接打开其他语言的链接不跳
+    (function () {
+      var avail = {"en": "", "zh-hans": "zh-hans/"}, cur = "en", page = "support.html", root = "";
+      if (cur !== "en") return;
+      var saved = null; try { saved = localStorage.getItem("lang"); } catch (e) {}
+      function go(code) { if (code !== cur && avail[code] !== undefined) { location.replace(root + avail[code] + page + location.hash); return true; } return false; }
+      if (saved) { go(saved); return; }
+      var ls = navigator.languages || [navigator.language || ""];
+      for (var i = 0; i < ls.length; i++) {
+        var l = (ls[i] || "").toLowerCase(), c = l.split("-")[0];
+        if (c === "zh") c = /hant|tw|hk|mo/.test(l) && avail["zh-hant"] !== undefined ? "zh-hant" : "zh-hans";
+        if (c === cur) return;
+        if (go(c)) return;
+      }
+    })();
+    // 深浅色：在页面画出来之前决定，避免闪一下
     (function () {
       var t = null; try { t = localStorage.getItem("theme"); } catch (e) {}
       if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -16,82 +36,95 @@
     })();
   </script>
   <link rel="stylesheet" href="style.css">
+
 </head>
 <body>
   <header class="nav">
     <div class="wrap">
       <a class="brand" href="./"><img src="img/icon.png" alt="">MemoPoint</a>
       <nav class="nav-links">
-        <a href="./#features">功能</a>
-        <a href="./#industries">行业</a>
-        <a href="privacy.html">隐私</a>
-        <a href="support.html">支持</a>
+        <a href="./#features">Features</a>
+        <a href="./#industries">Industries</a>
+        <a href="./#privacy">Privacy</a>
+        <a href="support.html">Support</a>
       </nav>
-      <button class="theme-btn" aria-label="切换深浅色">
+      <details class="lang-menu">
+        <summary aria-label="Language">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+          <span>EN</span>
+        </summary>
+        <div class="lang-list" role="menu">
+          <a role="menuitem" href="support.html" data-lang="en" aria-current="true" lang="en">English</a>
+          <a role="menuitem" href="zh-hans/support.html" data-lang="zh-hans" lang="zh-hans">简体中文</a>
+        </div>
+      </details>
+      <button class="theme-btn" aria-label="Toggle dark mode">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
       </button>
     </div>
   </header>
+
   <main class="doc">
-    <h1>支持与反馈</h1>
-    <p class="updated">遇到问题、有好想法，都欢迎告诉我们。</p>
+    <h1>Support</h1>
+    <p class="updated">Found a problem or have an idea? We'd love to hear it.</p>
 
-    <h2>联系我们</h2>
-    <p>在 App 里打开「设置 › 反馈与建议」，可以附上截图直接发送；也可以发邮件到 <a href="mailto:mymemopoint@gmail.com">mymemopoint@gmail.com</a>，我们会尽快回复。</p>
+    <h2>Contact us</h2>
+    <p>In the app, open Settings › Feedback &amp; Ideas to send a message with screenshots. Or email <a href="mailto:mymemopoint@gmail.com">mymemopoint@gmail.com</a> — we'll get back to you as soon as we can.</p>
 
-    <h2>常见问题</h2>
+    <h2>Frequently asked questions</h2>
     <details>
-      <summary>需要注册账号吗？</summary>
-      <p>不需要。打开就能用，没有账号、没有登录。</p>
+      <summary>Do I need to create an account?</summary>
+      <p>No. Open the app and start — there's no account and no login.</p>
     </details>
     <details>
-      <summary>我的数据存在哪里？你们能看到吗？</summary>
-      <p>数据保存在你的 iPhone 上；开启 iCloud 后存在你自己的 iCloud 私有数据库里。我们没有服务器保存你的数据，也看不到。</p>
+      <summary>Where is my data stored? Can you see it?</summary>
+      <p>Your data is stored on your iPhone, and in the private database of your own iCloud when iCloud is on. We have no servers holding your data, and we can't see it.</p>
     </details>
     <details>
-      <summary>换了新 iPhone，数据还在吗？</summary>
-      <p>在新 iPhone 上登录同一个 Apple 账户并开启 iCloud，安装 MemoPoint 后数据会自动同步过来。也可以随时在「设置 › 导出数据」导出 CSV 备份。</p>
+      <summary>Will my data move to a new iPhone?</summary>
+      <p>Sign in with the same Apple Account on your new iPhone, turn on iCloud and install MemoPoint — your data syncs over automatically. You can also export a CSV backup anytime from Settings › Export Data.</p>
     </details>
     <details>
-      <summary>免费版能用多少？</summary>
-      <p>免费版可以使用全部功能，只是活跃客户数量有上限。停用的客户不占名额，邀请朋友还能增加名额。需要更多时可以升级 Pro。</p>
+      <summary>What does the free version include?</summary>
+      <p>Every feature, with a limit on active clients. Inactive clients don't count toward it, and inviting friends adds more slots. Upgrade to Pro when you need more.</p>
     </details>
     <details>
-      <summary>订阅到期后数据会被锁住吗？</summary>
-      <p>不会。到期后所有数据都可以继续查看、编辑、记录和导出，只是新增客户回到免费版的上限。</p>
+      <summary>Will my data be locked if my subscription ends?</summary>
+      <p>No. You can still view, edit, log and export everything — adding new clients simply goes back to the free limit.</p>
     </details>
     <details>
-      <summary>我做的行业不在列表里怎么办？</summary>
-      <p>选「其他」：卖同款产品的选「其他 · 同款」，为客户定制的选「其他 · 定制」。接着回答三个问题（产品叫什么、成交叫什么、客户记哪几项），App 就会换上你的说法。</p>
+      <summary>My industry isn't on the list. What should I pick?</summary>
+      <p>Choose “Other”: “Other (Standard Products)” if you sell the same products again and again, or “Other (Custom / One-off)” if each deal is made for one client. Then answer three quick questions (what you sell, what a deal is called, what to track about clients) and the app uses your words.</p>
     </details>
     <details>
-      <summary>可以换行业吗？原来的数据会丢吗？</summary>
-      <p>可以随时在「设置 › 行业与销售」更换。每个行业的数据分开保存，切回来都还在。</p>
+      <summary>Can I switch industries? Will I lose my data?</summary>
+      <p>You can switch anytime under Settings › Industry &amp; Sales. Each industry's data is kept separately, and it's all still there when you switch back.</p>
     </details>
     <details>
-      <summary>不小心删了客户 / 记录怎么办？</summary>
-      <p>删除的内容会在「设置 › 最近删除」保留 30 天，可以随时恢复。</p>
+      <summary>I deleted a client or a note by mistake.</summary>
+      <p>Deleted items stay in Settings › Recently Deleted for 30 days, and you can restore them at any time.</p>
     </details>
     <details>
-      <summary>总结里的 AI 会把我的数据上传吗？</summary>
-      <p>不会。在支持 Apple 智能的 iPhone 上，总结由设备端模型在本机生成；不支持时使用内置模板，同样不联网。</p>
+      <summary>Does the AI summary upload my data?</summary>
+      <p>No. On iPhones with Apple Intelligence, summaries are generated on-device; on other iPhones the app uses built-in templates, also fully offline.</p>
     </details>
     <details>
-      <summary>怎么取消订阅？</summary>
-      <p>在 iPhone「设置 › Apple 账户 › 订阅」中找到 MemoPoint，即可管理或取消。</p>
+      <summary>How do I cancel my subscription?</summary>
+      <p>Go to iPhone Settings › Apple Account › Subscriptions, find MemoPoint, and manage or cancel it there.</p>
     </details>
   </main>
   <footer>
     <div class="wrap">
       <span>© 2026 MemoPoint</span>
       <nav>
-        <a href="privacy.html">隐私政策</a>
-        <a href="terms.html">使用条款</a>
-        <a href="support.html">支持与反馈</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="support.html">Support</a>
       </nav>
     </div>
   </footer>
   <script src="app.js"></script>
+
 </body>
 </html>

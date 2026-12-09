@@ -59,7 +59,8 @@ img { display: block; max-width: 100%; }
   transition: border-color .3s;
 }
 .nav.scrolled { border-bottom-color: var(--line); }
-.nav .wrap { display: flex; align-items: center; height: 60px; gap: 28px; }
+.nav .wrap { display: flex; align-items: center; height: 60px; gap: 12px; }
+.nav-links { margin-right: 16px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 17px; letter-spacing: -.01em; }
 .brand img { width: 30px; height: 30px; border-radius: 7px; box-shadow: 0 0 0 1px var(--line); }
 .nav-links { display: flex; gap: 24px; margin-left: auto; font-size: 14px; color: var(--text-2); }
@@ -72,6 +73,25 @@ img { display: block; max-width: 100%; }
 .theme-btn:hover { color: var(--text); background: var(--bg-soft); }
 .theme-btn svg { width: 17px; height: 17px; }
 [data-theme="dark"] .theme-btn .sun, :root:not([data-theme="dark"]) .theme-btn .moon { display: none; }
+
+/* 语言菜单 */
+.lang-menu { position: relative; }
+.lang-menu summary {
+  list-style: none; cursor: pointer; height: 34px; padding: 0 11px 0 9px; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--text-2); display: flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 550; transition: color .2s, background .2s; user-select: none;
+}
+.lang-menu summary::-webkit-details-marker { display: none; }
+.lang-menu summary:hover, .lang-menu[open] summary { color: var(--text); background: var(--bg-soft); }
+.lang-menu summary svg { width: 16px; height: 16px; }
+.lang-list {
+  position: absolute; right: 0; top: calc(100% + 8px); min-width: 160px; padding: 6px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, .25); display: grid; z-index: 60;
+}
+.lang-list a { padding: 9px 12px; border-radius: 9px; font-size: 14.5px; color: var(--text-2); }
+.lang-list a:hover { background: var(--bg-soft); color: var(--text); }
+.lang-list a[aria-current="true"] { color: var(--accent); font-weight: 600; }
 
 /* 按钮 */
 .btn {
@@ -240,7 +260,8 @@ footer a:hover { color: var(--text); }
 @media (max-width: 640px) {
   section { padding: 80px 0; }
   .nav-links { display: none; }
-  .nav .wrap { justify-content: space-between; }
+  .nav .wrap { justify-content: flex-end; }
+  .brand { margin-right: auto; }
   .hero { padding-top: 48px; }
   .hero-phones { height: 500px; max-width: 340px; }
   .hero-phones .phone { width: 205px; border-radius: 36px; padding: 7px; }

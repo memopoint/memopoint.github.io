@@ -12,6 +12,16 @@
     if (!store("theme")) root.setAttribute("data-theme", e.matches ? "dark" : "light");
   });
 
+  // 语言菜单：记住选择（下次打开根目录时直接去这个语言）；点别处收起
+  var langMenu = document.querySelector(".lang-menu");
+  if (langMenu) {
+    langMenu.querySelectorAll("a[data-lang]").forEach(function (a) {
+      a.addEventListener("click", function () { store("lang", a.getAttribute("data-lang")); });
+    });
+    document.addEventListener("click", function (e) { if (!langMenu.contains(e.target)) langMenu.removeAttribute("open"); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") langMenu.removeAttribute("open"); });
+  }
+
   // 导航栏滚动后出现细线
   var nav = document.querySelector(".nav");
   var onScroll = function () { nav && nav.classList.toggle("scrolled", window.scrollY > 8); };

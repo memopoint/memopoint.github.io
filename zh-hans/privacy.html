@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <title>隐私政策 — MemoPoint</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://memopoint.github.io/zh-hans/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://memopoint.github.io/privacy.html">
+  <link rel="alternate" hreflang="zh-hans" href="https://memopoint.github.io/zh-hans/privacy.html">
+  <link rel="alternate" hreflang="x-default" href="https://memopoint.github.io/privacy.html">
+  <script>
+    // 语言：只在默认（英文）页面上按浏览器语言 / 上次的选择自动跳到对应版本；直接打开其他语言的链接不跳
+    (function () {
+      var avail = {"en": "", "zh-hans": "zh-hans/"}, cur = "zh-hans", page = "privacy.html", root = "../";
+      if (cur !== "en") return;
+      var saved = null; try { saved = localStorage.getItem("lang"); } catch (e) {}
+      function go(code) { if (code !== cur && avail[code] !== undefined) { location.replace(root + avail[code] + page + location.hash); return true; } return false; }
+      if (saved) { go(saved); return; }
+      var ls = navigator.languages || [navigator.language || ""];
+      for (var i = 0; i < ls.length; i++) {
+        var l = (ls[i] || "").toLowerCase(), c = l.split("-")[0];
+        if (c === "zh") c = /hant|tw|hk|mo/.test(l) && avail["zh-hant"] !== undefined ? "zh-hant" : "zh-hans";
+        if (c === cur) return;
+        if (go(c)) return;
+      }
+    })();
+    // 深浅色：在页面画出来之前决定，避免闪一下
+    (function () {
+      var t = null; try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="../img/icon.png" alt="">MemoPoint</a>
+      <nav class="nav-links">
+        <a href="./#features">功能</a>
+        <a href="./#industries">行业</a>
+        <a href="./#privacy">隐私</a>
+        <a href="support.html">支持</a>
+      </nav>
+      <details class="lang-menu">
+        <summary aria-label="语言">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+          <span>中文</span>
+        </summary>
+        <div class="lang-list" role="menu">
+          <a role="menuitem" href="../privacy.html" data-lang="en" lang="en">English</a>
+          <a role="menuitem" href="../zh-hans/privacy.html" data-lang="zh-hans" aria-current="true" lang="zh-hans">简体中文</a>
+        </div>
+      </details>
+      <button class="theme-btn" aria-label="切换深浅色">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="doc">
+    <h1>隐私政策</h1>
+    <p class="updated">更新日期：2026 年 12 月 9 日</p>
+
+    <h2>一句话</h2>
+    <p>MemoPoint 不收集、不追踪、不上传你的任何数据。你记下的客户、跟进、交易和附件，只保存在你自己的设备和你自己的 iCloud 账户里，我们看不到。</p>
+
+    <h2>我们不收集什么</h2>
+    <ul>
+      <li>没有账号系统，不需要注册或登录。</li>
+      <li>不收集你的姓名、电话、邮箱或任何客户资料。</li>
+      <li>不使用第三方统计、广告或追踪工具，不做跨 App 追踪。</li>
+      <li>不出售、不共享任何数据。</li>
+    </ul>
+
+    <h2>数据存在哪里</h2>
+    <p>所有内容保存在你 iPhone 本机的数据库中。开启 iCloud 同步后，数据会存入你自己 iCloud 账户的私有数据库，由 Apple 加密保管，只有你的 Apple 账户可以访问，我们无法读取。</p>
+
+    <h2>设备端 AI 总结</h2>
+    <p>在支持 Apple 智能的设备上，「总结」由 Apple 的设备端模型在你的 iPhone 上本地生成，内容不会离开你的设备。不支持时使用 App 内置的模板生成总结。</p>
+
+    <h2>App 会请求的权限</h2>
+    <ul>
+      <li><b>通知</b>：用于待办、生日、续期等提醒。</li>
+      <li><b>通讯录</b>（可选）：只在你选择「从通讯录导入」时读取，用来填写客户资料。</li>
+      <li><b>相机 / 相册</b>（可选）：扫描名片、拍照或选择附件、保存分享图片。</li>
+      <li><b>位置</b>（可选）：只在地图选点时用来定位到你当前的位置。</li>
+    </ul>
+    <p>以上数据都只在本机使用，不会发送给我们。你可以随时在 iPhone「设置」中关闭。</p>
+
+    <h2>邀请朋友</h2>
+    <p>使用「邀请朋友」功能时，App 会在 Apple 的 CloudKit 公共数据库中记录一个随机邀请码以及领取记录（与匿名的 iCloud 用户标识关联），用于计算奖励名额。不包含任何客户资料。</p>
+
+    <h2>购买与订阅</h2>
+    <p>订阅和购买由 Apple 的 App Store 处理，我们不会收到你的付款信息。</p>
+
+    <h2>反馈</h2>
+    <p>如果你通过 App 内「反馈与建议」给我们发邮件，我们会收到你主动填写的内容，以及 App 自动附上的版本、iOS 版本、机型、行业和语言（不含客户数据），只用于回复和改进产品。</p>
+
+    <h2>删除数据</h2>
+    <p>你可以在 App 中随时删除任意内容，或在「设置 › 清空所有数据」中清空；删除 App 会同时删除本机数据。iCloud 中的数据可在 iPhone「设置 › Apple 账户 › iCloud」中管理。</p>
+
+    <h2>联系我们</h2>
+    <p>对隐私有任何问题，请发邮件至 <a href="mailto:mymemopoint@gmail.com">mymemopoint@gmail.com</a>。</p>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>© 2026 MemoPoint</span>
+      <nav>
+        <a href="privacy.html">隐私政策</a>
+        <a href="terms.html">使用条款</a>
+        <a href="support.html">支持与反馈</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+
+</body>
+</html>
