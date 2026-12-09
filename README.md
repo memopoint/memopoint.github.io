@@ -4,7 +4,7 @@
 
 ## 多语言结构
 - 默认语言（英文）在根目录：`index.html`、`privacy.html`、`terms.html`、`support.html`
-- 其他语言在子目录：`zh-hans/…`（以后 `zh-hant/`、`ja/`、`ko/`）
+- 其他语言在子目录：`zh-hans/…`、`zh-hant/…`（以后 `ja/`、`ko/`）
 - 这些页面都**由 `_src/build.py` 生成，不要直接改**
 
 ## 每种语言 = 三样东西

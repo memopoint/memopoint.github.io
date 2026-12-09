@@ -11,11 +11,12 @@
   <link rel="canonical" href="https://memopoint.github.io/zh-hans/support.html">
   <link rel="alternate" hreflang="en" href="https://memopoint.github.io/support.html">
   <link rel="alternate" hreflang="zh-hans" href="https://memopoint.github.io/zh-hans/support.html">
+  <link rel="alternate" hreflang="zh-hant" href="https://memopoint.github.io/zh-hant/support.html">
   <link rel="alternate" hreflang="x-default" href="https://memopoint.github.io/support.html">
   <script>
     // 语言：只在默认（英文）页面上按浏览器语言 / 上次的选择自动跳到对应版本；直接打开其他语言的链接不跳
     (function () {
-      var avail = {"en": "", "zh-hans": "zh-hans/"}, cur = "zh-hans", page = "support.html", root = "../";
+      var avail = {"en": "", "zh-hans": "zh-hans/", "zh-hant": "zh-hant/"}, cur = "zh-hans", page = "support.html", root = "../";
       if (cur !== "en") return;
       var saved = null; try { saved = localStorage.getItem("lang"); } catch (e) {}
       function go(code) { if (code !== cur && avail[code] !== undefined) { location.replace(root + avail[code] + page + location.hash); return true; } return false; }
@@ -56,6 +57,7 @@
         <div class="lang-list" role="menu">
           <a role="menuitem" href="../support.html" data-lang="en" lang="en">English</a>
           <a role="menuitem" href="../zh-hans/support.html" data-lang="zh-hans" aria-current="true" lang="zh-hans">简体中文</a>
+          <a role="menuitem" href="../zh-hant/support.html" data-lang="zh-hant" lang="zh-hant">繁體中文</a>
         </div>
       </details>
       <button class="theme-btn" aria-label="切换深浅色">
@@ -95,7 +97,7 @@
     </details>
     <details>
       <summary>我做的行业不在列表里怎么办？</summary>
-      <p>选「其他」：卖同款产品的选「其他 · 同款」，为客户定制的选「其他 · 定制」。接着回答三个问题（产品叫什么、成交叫什么、客户记哪几项），App 就会换上你的说法。</p>
+      <p>选「其他」：卖同款产品的选「其他（同款产品）」，为客户定制的选「其他（定制）」。接着回答三个问题（产品叫什么、成交叫什么、客户记哪几项），App 就会换上你的说法。</p>
     </details>
     <details>
       <summary>可以换行业吗？原来的数据会丢吗？</summary>

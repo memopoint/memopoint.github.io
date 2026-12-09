@@ -19,7 +19,7 @@ EMAIL = "mymemopoint@gmail.com"   # 支持与反馈邮箱（与 App 内「反馈
 LANGS = [
     ("en", "", "English", "EN", "en.py"),
     ("zh-hans", "zh-hans/", "简体中文", "中文", "zh_hans.py"),
-    # ("zh-hant", "zh-hant/", "繁體中文", "繁中", "zh_hant.py"),
+    ("zh-hant", "zh-hant/", "繁體中文", "繁中", "zh_hant.py"),
     # ("ja", "ja/", "日本語", "日本語", "ja.py"),
     # ("ko", "ko/", "한국어", "한국어", "ko.py"),
 ]
