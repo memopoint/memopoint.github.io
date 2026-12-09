@@ -5,7 +5,7 @@ import re, sys, pathlib
 
 SRC = pathlib.Path(__file__).resolve().parent
 ROOT = SRC.parent
-EMAIL = "justhuiman@gmail.com"   # 支持与反馈邮箱（与 App 内「反馈与建议」一致）
+EMAIL = "mymemopoint@gmail.com"   # 支持与反馈邮箱（与 App 内「反馈与建议」一致）
 
 def phone(name, alt, cls="", eager=False):
     lazy = "" if eager else ' loading="lazy"'
