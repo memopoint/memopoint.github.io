@@ -12,8 +12,8 @@ import html, json, re, runpy, pathlib
 
 SRC = pathlib.Path(__file__).resolve().parent
 ROOT = SRC.parent
-SITE = "https://memopoint.github.io/"
-EMAIL = "mymemopoint@gmail.com"   # 支持与反馈邮箱（与 App 内「反馈与建议」一致）
+SITE = "https://memopoint.app/"
+EMAIL = "support@memopoint.app"   # 支持与反馈邮箱（与 App 内「反馈与建议」一致）
 
 # (代码, 子目录, 语言菜单里的名字, 导航栏缩写, i18n 模块)；第一个是默认语言（根目录）
 LANGS = [

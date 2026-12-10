@@ -1,6 +1,6 @@
 # MemoPoint 官网
 
-纯静态网站（HTML + CSS + 少量 JS，无框架），由 GitHub Pages 托管：https://memopoint.github.io
+纯静态网站（HTML + CSS + 少量 JS，无框架），由 GitHub Pages 托管：https://memopoint.app
 
 ## 多语言结构
 - 默认语言（英文）在根目录：`index.html`、`privacy.html`、`terms.html`、`support.html`
