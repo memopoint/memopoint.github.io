@@ -26,7 +26,7 @@
   if ("IntersectionObserver" in window && steps.length) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) step(Number(e.target.getAttribute("data-i"))); });
-    }, { rootMargin: "-45% 0px -45% 0px" });
+    }, { rootMargin: "-48% 0px -48% 0px" });
     steps.forEach(function (s) { io.observe(s); });
   }
 
