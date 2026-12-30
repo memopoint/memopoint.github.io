@@ -22,13 +22,27 @@
     steps.forEach(function (s, k) { s.classList.toggle("on", k === i); });
     screens.forEach(function (m, k) { m.classList.toggle("on", k === i); });
   }
-  steps.forEach(function (s, i) { s.addEventListener("click", function () { step(i); }); });
-  if ("IntersectionObserver" in window && steps.length) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) step(Number(e.target.getAttribute("data-i"))); });
-    }, { rootMargin: "-48% 0px -48% 0px" });
-    steps.forEach(function (s) { io.observe(s); });
+  // 按滚动进度点亮（外层 .story 留出滚动距离，里面固定在屏幕中间）；手机屏宽时每一步下面直接是截图，不需要
+  var story = document.querySelector(".story");
+  var wide = matchMedia("(min-width: 761px)");
+  var current = 0;
+  function onScroll() {
+    if (!story || !wide.matches) return;
+    var r = story.getBoundingClientRect(), span = r.height - innerHeight;
+    var p = span > 0 ? Math.min(Math.max(-r.top / span, 0), 0.9999) : 0;
+    var i = Math.floor(p * steps.length);
+    if (i !== current) { current = i; step(i); }
   }
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  onScroll();
+  steps.forEach(function (s, i) {
+    s.addEventListener("click", function () {
+      if (!wide.matches) return;
+      var r = story.getBoundingClientRect(), span = r.height - innerHeight;
+      scrollTo({ top: scrollY + r.top + span * (i + 0.5) / steps.length, behavior: "smooth" });
+    });
+  });
 
   // 行业切换
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.bar [role="tab"]'));

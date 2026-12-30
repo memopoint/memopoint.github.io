@@ -124,7 +124,7 @@ def build_index(lang, base, d):
     day = f'''
 <section id="day"><div class="wrap">
   {head(ui, ui["day_eyebrow"], ui["day_h2"], ui["day_intro"])}
-  <div class="story"><div class="steps">{steps}</div><div class="stage"><div class="stack">{screens}</div></div></div>
+  <div class="story" style="--n:{len(d["DAY"])}"><div class="story-in"><div class="steps">{steps}</div><div class="stage"><div class="stack">{screens}</div></div></div></div>
 </div></section>'''
     ai_tiles = "".join(f'<div class="tile">{icon(i)}<h3>{h}</h3><p>{p}</p></div>' for i, h, p in d["AI_TILES"])
     ai = f'''

@@ -56,20 +56,21 @@ section { padding-top: 170px; }
 .head h2 { font-size: 56px; line-height: 1.08; margin-top: 6px; }
 .head p { font-size: 21px; line-height: 1.5; color: var(--muted); margin-top: 18px; font-weight: 500; }
 
-/* 销售的一天：左边时间点，右边一台手机（滚到哪一步换哪一张） */
-.story { display: grid; grid-template-columns: 1fr 340px; gap: 80px; margin-top: 90px; align-items: start; }
-.steps { padding: 0 0 18vh; }
-/* 每个时间点占大半屏的滚动距离：正常速度滑动时一张一张地换，不会像快放幻灯片 */
-.step { min-height: 64vh; display: flex; flex-direction: column; justify-content: center; padding: 26px 0; cursor: pointer; transition: opacity .5s; }
+/* 销售的一天：左边时间点（紧凑排列）+ 右边一台手机，整块固定在屏幕中间；外层留出滚动距离（每个时间点约 64vh），
+   按滚动进度点亮第几个——正常速度滑动时一张一张地换，文字之间又不会隔得很远 */
+.story { position: relative; height: calc(var(--n) * 64vh + 100vh); margin-top: 30px; }
+.story-in { position: sticky; top: 0; height: 100vh; display: grid; grid-template-columns: 1fr 340px; gap: 80px; align-items: center; }
+.step { padding: 22px 0; border-top: 1px solid #1d1d1f; cursor: pointer; transition: opacity .5s; }
+.step:first-child { border-top: 0; }
 .step:not(.on) { opacity: .32; }
 .step .t { font-size: 14px; font-weight: 600; color: var(--accent); letter-spacing: .02em; }
 .step .t em { margin-left: 8px; font-size: 11px; padding: 2px 8px; border-radius: 99px; background: linear-gradient(90deg, #5e9cff, #bf5af2); color: #fff; vertical-align: 1px; }
-.step h3 { font-size: 28px; line-height: 1.25; margin-top: 8px; }
-.step p { font-size: 17px; line-height: 1.55; color: var(--muted); margin-top: 10px; max-height: 0; overflow: hidden; transition: max-height .5s; }
+.step h3 { font-size: 26px; line-height: 1.25; margin-top: 6px; }
+.step p { font-size: 17px; line-height: 1.55; color: var(--muted); margin-top: 8px; max-height: 0; overflow: hidden; transition: max-height .5s; }
 .step.on p { max-height: 160px; }
 .step .m { display: none; }
-.stage { position: sticky; top: max(64px, calc(50vh - 347px)); margin-top: 14vh; }
-.stack { position: relative; aspect-ratio: 640 / 1306; }
+.stage { display: flex; justify-content: center; }
+.stack { position: relative; aspect-ratio: 640 / 1306; height: min(694px, calc(100vh - 110px)); }
 .stack img { position: absolute; inset: 0; width: 100%; opacity: 0; transition: opacity .6s ease; }
 .stack img.on { opacity: 1; }
 
@@ -164,10 +165,10 @@ footer a:hover { color: var(--text); }
   section { padding-top: 110px; }
   .head h2 { font-size: 36px; }
   .head p { font-size: 17px; }
-  .story { display: block; margin-top: 40px; }
+  .story { height: auto; margin-top: 40px; }
+  .story-in { position: static; height: auto; display: block; }
   .stage { display: none; }
-  .step, .step:not(.on) { opacity: 1; cursor: default; min-height: 0; display: block; }
-  .steps { padding: 0; }
+  .step, .step:not(.on) { opacity: 1; cursor: default; }
   .step p { max-height: none; }
   .step h3 { font-size: 23px; }
   .step .m { display: block; width: 230px; margin: 22px auto 6px; }
