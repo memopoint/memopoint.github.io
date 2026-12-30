@@ -2,27 +2,33 @@
 <html lang="zh-Hant">
 <head>
   <title>MemoPoint：客戶追蹤本 — 每一位客戶，都記得</title>
-  <meta name="description" content="MemoPoint：客戶追蹤本。像傳訊息一樣記一筆，到點提醒你該聯絡誰、該收哪筆款，看清自己到手多少。不用註冊，打開就能用，資料只屬於你。">
-  <meta property="og:title" content="MemoPoint：客戶追蹤本 — 每一位客戶，都記得">
-  <meta property="og:description" content="業務隨手記，到點提醒，看清收入。">
-  <meta property="og:image" content="https://memopoint.app/img/icon.png">
-  <meta property="og:url" content="https://memopoint.app/zh-hant/">
+  <meta name="description" content="給銷售自己用的客戶本：說一句就記下，到點提醒你追蹤、收款；誰在談、這個月到手多少，打開就知道。裝置端 Apple Intelligence，資料存在你自己的 iCloud。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MemoPoint">
   <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="MemoPoint：客戶追蹤本 — 每一位客戶，都記得">
+  <meta property="og:description" content="說一句就記下，到點提醒你——銷售自己的客戶本。">
+  <meta property="og:url" content="https://memopoint.app/zh-hant/">
+  <meta property="og:image" content="https://memopoint.app/img/icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="apple-itunes-app" content="app-id=6849217803">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
   <link rel="icon" href="../favicon.png">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="canonical" href="https://memopoint.app/zh-hant/">
   <link rel="alternate" hreflang="en" href="https://memopoint.app/">
   <link rel="alternate" hreflang="zh-hans" href="https://memopoint.app/zh-hans/">
   <link rel="alternate" hreflang="zh-hant" href="https://memopoint.app/zh-hant/">
+  <link rel="alternate" hreflang="ja" href="https://memopoint.app/ja/">
+  <link rel="alternate" hreflang="ko" href="https://memopoint.app/ko/">
   <link rel="alternate" hreflang="x-default" href="https://memopoint.app/">
   <script>
     // 语言：只在默认（英文）页面上按浏览器语言 / 上次的选择自动跳到对应版本；直接打开其他语言的链接不跳
     (function () {
-      var avail = {"en": "", "zh-hans": "zh-hans/", "zh-hant": "zh-hant/"}, cur = "zh-hant", page = "", root = "../";
+      var avail = {"en": "", "zh-hans": "zh-hans/", "zh-hant": "zh-hant/", "ja": "ja/", "ko": "ko/"}, cur = "zh-hant", page = "", root = "../";
       if (cur !== "en") return;
       var saved = null; try { saved = localStorage.getItem("lang"); } catch (e) {}
       function go(code) { if (code !== cur && avail[code] !== undefined) { location.replace(root + avail[code] + page + location.hash); return true; } return false; }
@@ -35,283 +41,165 @@
         if (go(c)) return;
       }
     })();
-    // 深浅色：在页面画出来之前决定，避免闪一下
-    (function () {
-      var t = null; try { t = localStorage.getItem("theme"); } catch (e) {}
-      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", t);
-    })();
   </script>
   <link rel="stylesheet" href="../style.css">
 
 </head>
-<body>
+<body class="home">
   <header class="nav">
     <div class="wrap">
-      <a class="brand" href="./"><img src="../img/icon.png" alt="">MemoPoint</a>
+      <a class="brand" href="./"><img src="../img/icon.png" alt="" width="22" height="22">MemoPoint</a>
       <nav class="nav-links">
-        <a href="./#features">功能</a>
+        <a href="./#day">銷售的一天</a>
+        <a href="./#ai">智慧</a>
         <a href="./#industries">行業</a>
         <a href="./#privacy">隱私</a>
         <a href="support.html">支援</a>
       </nav>
       <details class="lang-menu">
         <summary aria-label="語言">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
           <span>繁中</span>
         </summary>
         <div class="lang-list" role="menu">
           <a role="menuitem" href=".././" data-lang="en" lang="en">English</a>
           <a role="menuitem" href="../zh-hans/./" data-lang="zh-hans" lang="zh-hans">简体中文</a>
           <a role="menuitem" href="../zh-hant/./" data-lang="zh-hant" aria-current="true" lang="zh-hant">繁體中文</a>
+          <a role="menuitem" href="../ja/./" data-lang="ja" lang="ja">日本語</a>
+          <a role="menuitem" href="../ko/./" data-lang="ko" lang="ko">한국어</a>
         </div>
       </details>
-      <button class="theme-btn" aria-label="切換深淺色">
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
-        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
-      </button>
+      <a class="get" href="./#download">下載</a>
     </div>
   </header>
 
+<main>
 
-  <main>
-    <section class="hero">
-      <div class="wrap">
-        <div>
-          <span class="eyebrow">MemoPoint · 客戶追蹤本</span>
-          <h1>每一位客戶，<br><em>都記得。</em></h1>
-          <p class="lead">像傳訊息一樣記一筆，到點提醒你該聯絡誰、該收哪筆款，看清自己到手多少。不用註冊，打開就能用。</p>
-          <div class="cta">
-            <a class="btn btn-dark" href="#download"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.62c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.19-1.73-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.74 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.87.69 1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.32-.89-2.34-3.53zM14.18 6.15c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.55 1.31-.56.65-1.05 1.68-.92 2.67.97.08 1.96-.49 2.57-1.22z"/></svg> App Store <span class="soon">即將上架</span></a>
-            <a class="btn btn-ghost" href="#industries">看看你的行業</a>
-          </div>
-          <p class="note">iPhone · 免費開始 · 支援深色模式 · 資料只存在你自己的裝置和 iCloud</p>
-        </div>
-        <div class="hero-phones">
-          <div class="phone p1"><div class="screen"><img class="l" src="../img/shots/zh-hant/re-home-light.jpg" alt="MemoPoint 首頁" decoding="async"><img class="d" src="../img/shots/zh-hant/re-home-dark.jpg" alt="MemoPoint 首頁" decoding="async"></div></div>
-          <div class="phone p2"><div class="screen"><img class="l" src="../img/shots/zh-hant/ins-client-light.jpg" alt="客戶主頁" decoding="async"><img class="d" src="../img/shots/zh-hant/ins-client-dark.jpg" alt="客戶主頁" decoding="async"></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="features">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="kicker">不是又一個複雜的 CRM</div>
-          <h2>只做業務每天真正要做的事</h2>
-          <p>一個客戶的需求，一次重要的溝通，一份還在考慮的報價，一筆還沒收回的款——看起來都是小事，卻常常決定一筆生意能不能做成。記下來、別忘了、看清楚，新手五分鐘就能用起來。</p>
-        </div>
-        
-      <div class="feature reveal">
-        <div class="feature-text">
-          <div class="kicker">首頁</div>
-          <h3>今天該做什麼，一眼就知道</h3>
-          <p>該追蹤的人、該收的款、到期的事，首頁幫你排好順序；到點推播提醒。</p>
-          <ul><li>「今天要做的」最多三件，點圓圈就完成</li><li>「該追蹤了」按你設的間隔提醒，A / B / C 客戶各不相同</li><li>生日、續保、到期續投，提前出現在提醒裡</li></ul>
-        </div>
-        <div class="phone"><div class="screen"><img class="l" src="../img/shots/zh-hant/home-usedcar-light.jpg" alt="首頁" loading="lazy" decoding="async"><img class="d" src="../img/shots/zh-hant/home-usedcar-dark.jpg" alt="首頁" loading="lazy" decoding="async"></div></div>
-      </div>
-
-      <div class="feature reveal">
-        <div class="feature-text">
-          <div class="kicker">新增追蹤</div>
-          <h3>像傳訊息一樣記追蹤</h3>
-          <p>打開就是輸入框。見完客戶、打完電話，寫一句話送出就記好了——不用填表。</p>
-          <ul><li>順手加待辦、附件、報價，一則全帶上</li><li>客戶的需求、在談的、上次聊了什麼，寫之前就在眼前</li><li>從 App 裡撥出的電話，掛斷回來提醒你記一筆</li></ul>
-        </div>
-        <div class="phone"><div class="screen"><img class="l" src="../img/shots/zh-hant/uc-log-light.jpg" alt="新增追蹤" loading="lazy" decoding="async"><img class="d" src="../img/shots/zh-hant/uc-log-dark.jpg" alt="新增追蹤" loading="lazy" decoding="async"></div></div>
-      </div>
-
-      <div class="feature reveal">
-        <div class="feature-text">
-          <div class="kicker">客戶主頁</div>
-          <h3>見客戶前，掃一眼就夠</h3>
-          <p>需求、家人、在談的、聊過什麼，一個人的全部都在一頁裡。</p>
-          <ul><li>姓名旁就是他要什麼：買車、業主、重疾……</li><li>按天排好的時間軸：電話、聊天、到店、成交</li><li>從通訊錄、名片、表格匯入，幾秒建好客戶</li></ul>
-        </div>
-        <div class="phone"><div class="screen"><img class="l" src="../img/shots/zh-hant/ins-client-light.jpg" alt="客戶主頁" loading="lazy" decoding="async"><img class="d" src="../img/shots/zh-hant/ins-client-dark.jpg" alt="客戶主頁" loading="lazy" decoding="async"></div></div>
-      </div>
-
-      <div class="feature reveal">
-        <div class="feature-text">
-          <div class="kicker">交易詳情</div>
-          <h3>從報價到收齊，一筆不漏</h3>
-          <p>意向、成交、未成交，一眼分清；訂金、分期、尾款，還差多少隨時看得到。</p>
-          <ul><li>印章告訴你現在的狀態：洽談中、部分收款、已結清</li><li>未成交也記下原因，看清自己的成交率</li><li>一鍵產生報價單 / 成交確認單，傳給客戶</li></ul>
-        </div>
-        <div class="phone"><div class="screen"><img class="l" src="../img/shots/zh-hant/uc-deal-light.jpg" alt="交易詳情" loading="lazy" decoding="async"><img class="d" src="../img/shots/zh-hant/uc-deal-dark.jpg" alt="交易詳情" loading="lazy" decoding="async"></div></div>
-      </div>
-
-      <div class="feature reveal">
-        <div class="feature-text">
-          <div class="kicker">總結</div>
-          <h3>看清自己到手多少</h3>
-          <p>成交額不等於你的收入。填上傭金或成本，首頁直接顯示你自己到手多少。</p>
-          <ul><li>一鍵總結：本月成績、還沒收回的錢、接下來 30 天的關鍵日子、下一步</li><li>支援 Apple Intelligence 的 iPhone 在本機產生，追蹤內容不上傳</li><li>有值得高興的事，它也會替你高興一下</li></ul>
-        </div>
-        <div class="phone"><div class="screen"><img class="l" src="../img/shots/zh-hant/uc-summary-light.jpg" alt="總結" loading="lazy" decoding="async"><img class="d" src="../img/shots/zh-hant/uc-summary-dark.jpg" alt="總結" loading="lazy" decoding="async"></div></div>
-      </div>
-      </div>
-    </section>
-
-    <section id="industries" class="industries">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="kicker">一個 App，換上你的行業</div>
-          <h2>說你的行話，記你關心的事</h2>
-          <p>選好行業，叫法、欄位、提醒都跟著變。賣車叫「車源」，保險叫「保單」，媒體叫「方案」。</p>
-        </div>
-        <div class="tabs reveal" role="tablist" aria-label="行業">
-          <button class="tab" role="tab" id="tab-car" aria-controls="panel-car" aria-selected="true">新車</button>
-<button class="tab" role="tab" id="tab-usedcar" aria-controls="panel-usedcar" aria-selected="false">二手車</button>
-<button class="tab" role="tab" id="tab-realestate" aria-controls="panel-realestate" aria-selected="false">房產</button>
-<button class="tab" role="tab" id="tab-insurance" aria-controls="panel-insurance" aria-selected="false">保險</button>
-<button class="tab" role="tab" id="tab-finance" aria-controls="panel-finance" aria-selected="false">金融</button>
-<button class="tab" role="tab" id="tab-media" aria-controls="panel-media" aria-selected="false">媒體廣告</button>
-<button class="tab" role="tab" id="tab-services" aria-controls="panel-services" aria-selected="false">服務 / 項目</button>
-<button class="tab" role="tab" id="tab-wholesale" aria-controls="panel-wholesale" aria-selected="false">批發</button>
-<button class="tab" role="tab" id="tab-beauty" aria-controls="panel-beauty" aria-selected="false">美業</button>
-<button class="tab" role="tab" id="tab-other" aria-controls="panel-other" aria-selected="false">其他</button>
-        </div>
-        
-      <div class="panel active" role="tabpanel" id="panel-car" aria-labelledby="tab-car">
-        <div class="panel-text">
-          <div class="kicker">新車</div>
-          <h3>報價車型，落地價一次算清</h3>
-          <p class="sub">客戶想要什麼車、預算多少，報價時一目瞭然。</p>
-          <ul><li><i>01</i><div><b>報價帶上牌、車險、精品</b><span>自動算出落地價合計，報價單直接發給客戶</span></div></li><li><i>02</i><div><b>成交後自動安排</b><span>首保、到車、每年續保，到時間就提醒</span></div></li><li><i>03</i><div><b>按意向品牌和預算推薦</b><span>車型庫裡對得上的，標出「符合需求」</span></div></li></ul>
-        </div>
-        <div class="panel-phones"><div class="phone"><div class="screen"><img class="l" src="../img/shots/zh-hant/car-client-light.jpg" alt="新車 · 新車客戶主頁" loading="lazy" decoding="async"><img class="d" src="../img/shots/zh-hant/car-client-dark.jpg" alt="新車 · 新車客戶主頁" loading="lazy" decoding="async"></div></div><div class="phone"><div class="screen"><img class="l" src="../img/shots/zh-hant/car-quote-light.jpg" alt="新車 · 新車報價" loading="lazy" decoding="async"><img class="d" src="../img/shots/zh-hant/car-quote-dark.jpg" alt="新車 · 新車報價" loading="lazy" decoding="async"></div></div></div>
-      </div>
-
-      <div class="panel" role="tabpanel" id="panel-usedcar" aria-labelledby="tab-usedcar">
-        <div class="panel-text">
-          <div class="kicker">二手車</div>
-          <h3>每一台車，誰在談、壓了幾天</h3>
-          <p class="sub">車源和客戶放在一起看，不再靠腦子記。</p>
-          <ul><li><i>01</i><div><b>在庫天數一眼看到</b><span>壓得久的車標橙色，提醒你該降價或主推</span></div></li><li><i>02</i><div><b>客戶需求自動匹配車源</b><span>預算、車型、車況對得上的，直接推薦</span></div></li><li><i>03</i><div><b>一台車賣出</b><span>其他在談的客戶自動標「已售他人」，不會再報錯價</span></div></li></ul>
-        </div>
-        <div class="panel-phones"><div class="phone"><div class="screen"><img class="l" src="../img/shots/zh-hant/uc-products-light.jpg" alt="二手車 · 二手車車源庫" loading="lazy" decoding="async"><img class="d" src="../img/shots/zh-hant/uc-products-dark.jpg" alt="二手車 · 二手車車源庫" loading="lazy" decoding="async"></div></div><div class="phone"><div class="screen"><img class="l" src="../img/shots/zh-hant/uc-deal-light.jpg" alt="二手車 · 二手車交易詳情" loading="lazy" decoding="async"><img class="d" src="../img/shots/zh-hant/uc-deal-dark.jpg" alt="二手車 · 二手車交易詳情" loading="lazy" decoding="async"></div></div></div>
-      </div>
-
-      <div class="panel" role="tabpanel" id="panel-realestate" aria-labelledby="tab-realestate">
-        <div class="panel-text">
-          <div class="kicker">房產</div>
-          <h3>房源、買家、業主，連在一起</h3>
-          <p class="sub">出售、出租都能記；誰看過哪套房、誰可能感興趣，清清楚楚。</p>
-          <ul><li><i>01</i><div><b>出售 / 出租房源</b><span>租金按月、按年都行，傭金按你的規則自動算</span></div></li><li><i>02</i><div><b>買家需求匹配房源</b><span>每套房下面列出「可能感興趣的客戶」，點一下記為意向</span></div></li><li><i>03</i><div><b>按套數看成績</b><span>本月成交幾套、到手傭金、在談預計傭金</span></div></li></ul>
-        </div>
-        <div class="panel-phones"><div class="phone"><div class="screen"><img class="l" src="../img/shots/zh-hant/re-products-light.jpg" alt="房產 · 房源庫" loading="lazy" decoding="async"><img class="d" src="../img/shots/zh-hant/re-products-dark.jpg" alt="房產 · 房源庫" loading="lazy" decoding="async"></div></div><div class="phone"><div class="screen"><img class="l" src="../img/shots/zh-hant/re-match-light.jpg" alt="房產 · 房源詳情" loading="lazy" decoding="async"><img class="d" src="../img/shots/zh-hant/re-match-dark.jpg" alt="房產 · 房源詳情" loading="lazy" decoding="async"></div></div></div>
-      </div>
-
-      <div class="panel" role="tabpanel" id="panel-insurance" aria-labelledby="tab-insurance">
-        <div class="panel-text">
-          <div class="kicker">保險</div>
-          <h3>一家人的保單，一頁看清</h3>
-          <p class="sub">從計劃書到出單、續期，每一張保單都在客戶身上。</p>
-          <ul><li><i>01</i><div><b>關聯配偶、子女、父母</b><span>一家人誰已投保、還缺什麼險種，總結裡寫得明白</span></div></li><li><i>02</i><div><b>續期、猶豫期回訪、生日前投保</b><span>按生效日期自動提醒，不錯過任何一個節點</span></div></li><li><i>03</i><div><b>車險續保對照</b><span>車牌自動整理格式，錄入時提示上一張同車保單</span></div></li></ul>
-        </div>
-        <div class="panel-phones"><div class="phone"><div class="screen"><img class="l" src="../img/shots/zh-hant/ins-client-light.jpg" alt="保險 · 保險客戶主頁" loading="lazy" decoding="async"><img class="d" src="../img/shots/zh-hant/ins-client-dark.jpg" alt="保險 · 保險客戶主頁" loading="lazy" decoding="async"></div></div><div class="phone"><div class="screen"><img class="l" src="../img/shots/zh-hant/ins-entry-light.jpg" alt="保險 · 新增保單" loading="lazy" decoding="async"><img class="d" src="../img/shots/zh-hant/ins-entry-dark.jpg" alt="保險 · 新增保單" loading="lazy" decoding="async"></div></div></div>
-      </div>
-
-      <div class="panel" role="tabpanel" id="panel-finance" aria-labelledby="tab-finance">
-        <div class="panel-text">
-          <div class="kicker">金融</div>
-          <h3>貸款、理財，各問各的</h3>
-          <p class="sub">需求類型決定該問什麼，不多一個欄位。</p>
-          <ul><li><i>01</i><div><b>貸款問資金、用途、徵信</b><span>理財問可投資金額、風險偏好、期限</span></div></li><li><i>02</i><div><b>產品利率、起投、封閉期</b><span>「複製介紹」一鍵整理好，直接貼上給客戶</span></div></li><li><i>03</i><div><b>理財到期前提醒續投</b><span>收益按你的傭金統計，不把貸款額和理財額混在一起</span></div></li></ul>
-        </div>
-        <div class="panel-phones"><div class="phone"><div class="screen"><img class="l" src="../img/shots/zh-hant/fin-client-light.jpg" alt="金融 · 金融客戶主頁" loading="lazy" decoding="async"><img class="d" src="../img/shots/zh-hant/fin-client-dark.jpg" alt="金融 · 金融客戶主頁" loading="lazy" decoding="async"></div></div><div class="phone"><div class="screen"><img class="l" src="../img/shots/zh-hant/fin-products-light.jpg" alt="金融 · 金融產品庫" loading="lazy" decoding="async"><img class="d" src="../img/shots/zh-hant/fin-products-dark.jpg" alt="金融 · 金融產品庫" loading="lazy" decoding="async"></div></div></div>
-      </div>
-
-      <div class="panel" role="tabpanel" id="panel-media" aria-labelledby="tab-media">
-        <div class="panel-text">
-          <div class="kicker">媒體廣告</div>
-          <h3>按品牌，而不是按人</h3>
-          <p class="sub">一個品牌幾位對接人、幾個方案，都匯在一個品牌主頁裡。</p>
-          <ul><li><i>01</i><div><b>品牌主頁</b><span>對接人、在談方案、簽約金額、待收款，一頁看完</span></div></li><li><i>02</i><div><b>方案分段投放</b><span>每段區域、規模、日期；快結束時，總結提醒你談續約</span></div></li><li><i>03</i><div><b>收入按你的傭金</b><span>簽約額是客戶的，首頁顯示的是你自己的收益</span></div></li></ul>
-        </div>
-        <div class="panel-phones"><div class="phone"><div class="screen"><img class="l" src="../img/shots/zh-hant/media-brand-light.jpg" alt="媒體廣告 · 品牌主頁" loading="lazy" decoding="async"><img class="d" src="../img/shots/zh-hant/media-brand-dark.jpg" alt="媒體廣告 · 品牌主頁" loading="lazy" decoding="async"></div></div><div class="phone"><div class="screen"><img class="l" src="../img/shots/zh-hant/media-brands-light.jpg" alt="媒體廣告 · 品牌庫" loading="lazy" decoding="async"><img class="d" src="../img/shots/zh-hant/media-brands-dark.jpg" alt="媒體廣告 · 品牌庫" loading="lazy" decoding="async"></div></div></div>
-      </div>
-
-      <div class="panel" role="tabpanel" id="panel-services" aria-labelledby="tab-services">
-        <div class="panel-text">
-          <div class="kicker">服務 / 項目</div>
-          <h3>每個項目，從簽約到驗收</h3>
-          <p class="sub">裝修、設計、代運營……項目有自己的主頁。</p>
-          <ul><li><i>01</i><div><b>項目階段與驗收</b><span>工期進度條，按階段驗收、按階段收款</span></div></li><li><i>02</i><div><b>同事一起對接</b><span>加上對接人，項目動態大家都看得到</span></div></li><li><i>03</i><div><b>按月 / 按年合同</b><span>到期前提醒續約，已到期未收的款單獨列出</span></div></li></ul>
-        </div>
-        <div class="panel-phones"><div class="phone"><div class="screen"><img class="l" src="../img/shots/zh-hant/svc-project-light.jpg" alt="服務 / 項目 · 項目主頁" loading="lazy" decoding="async"><img class="d" src="../img/shots/zh-hant/svc-project-dark.jpg" alt="服務 / 項目 · 項目主頁" loading="lazy" decoding="async"></div></div><div class="phone"><div class="screen"><img class="l" src="../img/shots/zh-hant/svc-products-light.jpg" alt="服務 / 項目 · 項目列表" loading="lazy" decoding="async"><img class="d" src="../img/shots/zh-hant/svc-products-dark.jpg" alt="服務 / 項目 · 項目列表" loading="lazy" decoding="async"></div></div></div>
-      </div>
-
-      <div class="panel" role="tabpanel" id="panel-wholesale" aria-labelledby="tab-wholesale">
-        <div class="panel-text">
-          <div class="kicker">批發</div>
-          <h3>老客戶補貨，一鍵再來一單</h3>
-          <p class="sub">常買什麼、多久進一次貨，App 替你記著。</p>
-          <ul><li><i>01</i><div><b>照上次下單</b><span>常買的商品和數量，點一下就加進這一單</span></div></li><li><i>02</i><div><b>按進貨週期提醒補貨</b><span>超過他平時的週期，提醒你問問庫存</span></div></li><li><i>03</i><div><b>帳期到了提醒收款</b><span>月結、30 天、60 天，到期自動提醒</span></div></li></ul>
-        </div>
-        <div class="panel-phones"><div class="phone"><div class="screen"><img class="l" src="../img/shots/zh-hant/whs-log-light.jpg" alt="批發 · 批發記一筆" loading="lazy" decoding="async"><img class="d" src="../img/shots/zh-hant/whs-log-dark.jpg" alt="批發 · 批發記一筆" loading="lazy" decoding="async"></div></div><div class="phone"><div class="screen"><img class="l" src="../img/shots/zh-hant/whs-client-light.jpg" alt="批發 · 批發客戶主頁" loading="lazy" decoding="async"><img class="d" src="../img/shots/zh-hant/whs-client-dark.jpg" alt="批發 · 批發客戶主頁" loading="lazy" decoding="async"></div></div></div>
-      </div>
-
-      <div class="panel" role="tabpanel" id="panel-beauty" aria-labelledby="tab-beauty">
-        <div class="panel-text">
-          <div class="kicker">美業</div>
-          <h3>卡項剩幾次，到店就知道</h3>
-          <p class="sub">美容、醫美、美髮、私教……客人一到，資料就在眼前。</p>
-          <ul><li><i>01</i><div><b>到店一鍵核銷</b><span>療程卡用一次、儲值卡記一筆，剩多少一目瞭然</span></div></li><li><i>02</i><div><b>禁忌過敏醒目提示</b><span>紅色標在客戶名下，推薦項目時自動避開</span></div></li><li><i>03</i><div><b>快用完提醒續卡</b><span>超過護理週期沒來，提醒你約回店</span></div></li></ul>
-        </div>
-        <div class="panel-phones"><div class="phone"><div class="screen"><img class="l" src="../img/shots/zh-hant/bty-card-light.jpg" alt="美業 · 卡項詳情" loading="lazy" decoding="async"><img class="d" src="../img/shots/zh-hant/bty-card-dark.jpg" alt="美業 · 卡項詳情" loading="lazy" decoding="async"></div></div><div class="phone"><div class="screen"><img class="l" src="../img/shots/zh-hant/bty-client-light.jpg" alt="美業 · 美業客戶主頁" loading="lazy" decoding="async"><img class="d" src="../img/shots/zh-hant/bty-client-dark.jpg" alt="美業 · 美業客戶主頁" loading="lazy" decoding="async"></div></div></div>
-      </div>
-
-      <div class="panel" role="tabpanel" id="panel-other" aria-labelledby="tab-other">
-        <div class="panel-text">
-          <div class="kicker">其他</div>
-          <h3>你賣什麼，就叫什麼</h3>
-          <p class="sub">課程、訂製禮盒、設計服務……回答三個問題，App 就換上你的說法。</p>
-          <ul><li><i>01</i><div><b>你的叫法</b><span>產品叫什麼、成交叫什麼、客戶要記哪幾項</span></div></li><li><i>02</i><div><b>報價、成交、分期收款</b><span>所有行業通用的一套，統計口徑完全一致</span></div></li><li><i>03</i><div><b>以後換行業也不怕</b><span>每個行業的資料分開儲存，切回來都還在</span></div></li></ul>
-        </div>
-        <div class="panel-phones"><div class="phone"><div class="screen"><img class="l" src="../img/shots/zh-hant/othc-client-light.jpg" alt="其他 · 客戶主頁" loading="lazy" decoding="async"><img class="d" src="../img/shots/zh-hant/othc-client-dark.jpg" alt="其他 · 客戶主頁" loading="lazy" decoding="async"></div></div><div class="phone"><div class="screen"><img class="l" src="../img/shots/zh-hant/oth-deal-light.jpg" alt="其他 · 交易詳情" loading="lazy" decoding="async"><img class="d" src="../img/shots/zh-hant/oth-deal-dark.jpg" alt="其他 · 交易詳情" loading="lazy" decoding="async"></div></div></div>
-      </div>
-      </div>
-    </section>
-
-    <section id="privacy">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="kicker">隱私</div>
-          <h2>這是屬於你自己的工具</h2>
-          <p>它不是用來取代公司管理系統的。客戶是你一個個談下來的，關係是你自己經營的，成交和收入也是你自己的。我們不做帳號系統，也看不到你的任何資料。</p>
-        </div>
-        <div class="privacy-grid reveal">
-          <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.6 4.2-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/><path d="M3 3l18 18"/></svg></div><h4>不用註冊</h4><p>沒有帳號、沒有登入，打開就是你的客戶本。</p></div>
-          <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.75 4.75 0 0 0 7 18.5z"/></svg></div><h4>存在你的 iCloud</h4><p>資料在你的 iPhone 和你自己的 iCloud 裡，換手機自動同步。</p></div>
-          <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></div><h4>我們看不到</h4><p>不追蹤、不收集、不上傳。AI 總結也在手機本地完成。</p></div>
-          <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 4v4.5H8"/><path d="M12 8v4.5l3 2"/></svg></div><h4>不會被鎖住</h4><p>訂閱到期也能查看、編輯、匯出全部資料；誤刪 30 天內可恢復。</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="download" class="final">
-      <div class="wrap reveal">
-        <img class="icon l" src="../img/icon.png" alt="MemoPoint 圖示">
-        <img class="icon d" src="../img/icon-dark.png" alt="MemoPoint 圖示">
-        <h2>記住每一位客戶，<br>做好每一次追蹤，<br>看清每一筆收入。</h2>
-        <p>免費開始使用。客戶多了，再升級 Pro。</p>
-        <div class="cta">
-          <a class="btn btn-dark" href="#download" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.62c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.19-1.73-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.74 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.87.69 1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.32-.89-2.34-3.53zM14.18 6.15c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.55 1.31-.56.65-1.05 1.68-.92 2.67.97.08 1.96-.49 2.57-1.22z"/></svg> App Store <span class="soon">即將上架</span></a>
-        </div>
-      </div>
-    </section>
-  </main>
-
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">MemoPoint</div>
+    <h1>每一位客戶，<br class="m"><em>都記得。</em></h1>
+    <p class="sub">給銷售自己用的客戶本。<b>說一句就記下，到點提醒你</b>；誰在談、誰該收款、這個月到手多少，打開就知道。</p>
+    <div class="cta"><span class="btn fill" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.62c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.19-1.73-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.74 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.87.69 1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.32-.89-2.34-3.53zM14.18 6.15c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.55 1.31-.56.65-1.05 1.68-.92 2.67.97.08 1.96-.49 2.57-1.22z"/></svg> App Store · 即將上架</span><a class="link" href="#day">看看銷售的一天</a></div>
+  </div>
+  <div class="trio">
+    <img class="side" src="../img/shots/zh-hant/home.jpg" width="640" height="1306" alt="首頁：今天要做的" decoding="async">
+    <img class="center" src="../img/shots/zh-hant/client.jpg" width="640" height="1306" alt="客戶主頁" decoding="async">
+    <img class="side" src="../img/shots/zh-hant/log.jpg" width="640" height="1306" alt="記一筆追蹤" decoding="async">
+  </div>
+</header>
+<section id="day"><div class="wrap">
+  <div class="head"><div class="eyebrow">銷售的一天</div><h2>從早到晚，它都替你記著。</h2><p>保險顧問陳浩的一天。客戶劉雅詩今天下午要和先生一起來過重疾計劃書。</p></div>
+  <div class="story"><div class="steps"><div class="step on" data-i="0"><div class="t">09:00</div><h3>打開 App，今天該做什麼已經排好。</h3><p>下午 3 點約了雅詩夫婦；王秀英 12 天沒聯絡了，比平時久。點一下就能撥過去。</p><div class="m"><img src="../img/shots/zh-hant/home.jpg" width="640" height="1306" alt="打開 App，今天該做什麼已經排好。" loading="lazy" decoding="async"></div></div><div class="step" data-i="1"><div class="t">11:30<em>AI</em></div><h3>電話一掛，說一句就記下了。</h3><p>「她想把保額提高到五百萬，週六下午三點帶先生來。」App 認出是雅詩、是通電話，還把週六 15:00 變成了待辦。</p><div class="m"><img src="../img/shots/zh-hant/voice.jpg" width="640" height="1306" alt="電話一掛，說一句就記下了。" loading="lazy" decoding="async"></div></div><div class="step" data-i="2"><div class="t">15:00</div><h3>見面前，一眼看全這位客戶。</h3><p>在談的計劃書、她的先生、20 天後的生日——生日後保費會漲，App 早就提醒你了。</p><div class="m"><img src="../img/shots/zh-hant/client.jpg" width="640" height="1306" alt="見面前，一眼看全這位客戶。" loading="lazy" decoding="async"></div></div><div class="step" data-i="3"><div class="t">18:00<em>AI</em></div><h3>今天的事，一鍵總結。</h3><p>誰該催、誰該問候、下一步做什麼，Apple Intelligence 在你的 iPhone 上整理好。</p><div class="m"><img src="../img/shots/zh-hant/summary.jpg" width="640" height="1306" alt="今天的事，一鍵總結。" loading="lazy" decoding="async"></div></div><div class="step" data-i="4"><div class="t">21:00</div><h3>今年到手多少，一個數說清。</h3><p>成交額和你自己的收益分開算；還在談的不算進來。</p><div class="m"><img src="../img/shots/zh-hant/income.jpg" width="640" height="1306" alt="今年到手多少，一個數說清。" loading="lazy" decoding="async"></div></div></div><div class="stage"><div class="stack"><img class="on" src="../img/shots/zh-hant/home.jpg" width="640" height="1306" alt="打開 App，今天該做什麼已經排好。" loading="lazy" decoding="async"><img src="../img/shots/zh-hant/voice.jpg" width="640" height="1306" alt="電話一掛，說一句就記下了。" loading="lazy" decoding="async"><img src="../img/shots/zh-hant/client.jpg" width="640" height="1306" alt="見面前，一眼看全這位客戶。" loading="lazy" decoding="async"><img src="../img/shots/zh-hant/summary.jpg" width="640" height="1306" alt="今天的事，一鍵總結。" loading="lazy" decoding="async"><img src="../img/shots/zh-hant/income.jpg" width="640" height="1306" alt="今年到手多少，一個數說清。" loading="lazy" decoding="async"></div></div></div>
+</div></section>
+<section id="ai" class="ai-sec"><div class="wrap">
+  <div class="head"><div class="eyebrow">Apple Intelligence</div><h2>會幫你想的<span class="ai">客戶本</span>。</h2><p>你只管說、只管寫。是哪位客戶、要什麼、什麼時候再聯絡，它幫你理清楚——全部在你的 iPhone 上完成。</p></div>
+  <div class="grid ai-grid">
+    <div class="tile big"><div class="tx"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></div><h3>說一句，就記下了。</h3><p>掛了電話，對著 iPhone 說一句。App 認出是哪位客戶、怎麼聯絡的，把「週六下午三點」變成帶時間的待辦。你看一眼，點儲存。</p></div>
+      <img src="../img/shots/zh-hant/voice-card.jpg" width="640" height="1306" alt="說一句，就記下了。" loading="lazy" decoding="async"></div>
+    <div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 15v4M17 17h4"/></svg></div><h3>一鍵總結</h3><p>這位客戶聊到哪了、卡在哪、下一步做什麼。見面前看一眼就夠。</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 6h17v12h-17zM3.5 7l8.5 6 8.5-6"/></svg></div><h3>幫你寫消息</h3><p>問候、催款、生日祝福，按客戶的情況寫好，還能一鍵翻譯成客戶的語言。</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 1 0 14a7 7 0 0 1 0-14zM20.5 20.5l-4.5-4.5"/></svg></div><h3>從追蹤裡發現需求</h3><p>聊天裡提到的預算、偏好，整理成建議，點一下加進客戶資料。</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9.5L5 19.5V16H4z"/></svg></div><h3>按意思找客戶</h3><p>「上個月看過 SUV、還沒買的」——像說話一樣搜尋。</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l4.2-1L19 8.2 15.8 5 5 15.8zM13.8 7l3.2 3.2"/></svg></div><h3>幫你寫亮點</h3><p>錄入車源、房源，按填好的資訊寫出賣點，複製就能發。</p></div>
+  </div>
+  <p class="note">智慧功能使用 Apple Intelligence，在 iPhone 上運行，你的客戶資料不會上傳。需要支援 Apple Intelligence 的 iPhone；其他機型照樣能用語音記錄、規則識別和模板總結。</p>
+</div></section>
+<section id="industries"><div class="wrap">
+  <div class="head"><div class="eyebrow">11 個行業</div><h2>說你們行業的話。</h2><p>選好行業，叫法、客戶資料、提醒都換成你熟悉的樣子。統計、提醒、收款用的是同一套，所有行業一樣准。</p></div>
+  <div class="tabs"><div class="bar" role="tablist" aria-label="行業"><button role="tab" id="tab-insurance" aria-controls="panel-insurance" aria-selected="true">保險</button><button role="tab" id="tab-car" aria-controls="panel-car" aria-selected="false" tabindex="-1">新車</button><button role="tab" id="tab-usedcar" aria-controls="panel-usedcar" aria-selected="false" tabindex="-1">二手車</button><button role="tab" id="tab-realestate" aria-controls="panel-realestate" aria-selected="false" tabindex="-1">房產</button><button role="tab" id="tab-finance" aria-controls="panel-finance" aria-selected="false" tabindex="-1">金融</button><button role="tab" id="tab-media" aria-controls="panel-media" aria-selected="false" tabindex="-1">媒體</button><button role="tab" id="tab-services" aria-controls="panel-services" aria-selected="false" tabindex="-1">服務</button><button role="tab" id="tab-wholesale" aria-controls="panel-wholesale" aria-selected="false" tabindex="-1">批發</button><button role="tab" id="tab-beauty" aria-controls="panel-beauty" aria-selected="false" tabindex="-1">美業</button><button role="tab" id="tab-other" aria-controls="panel-other" aria-selected="false" tabindex="-1">其他</button></div></div>
+  <div class="panels">
+    <div class="panel active" role="tabpanel" id="panel-insurance" aria-labelledby="tab-insurance">
+      <div class="txt"><div class="name">保險</div>
+        <div class="terms"><span class="q">計劃書</span><i aria-hidden="true">→</i><span class="s">出單</span></div>
+        <p class="desc">保單、續期、家人保障，都記在一個人身上。</p><ul><li>續期到點提醒，記下每年交沒交</li><li>家人關聯：誰投了什麼、還缺哪種保障</li><li>客戶生日前提醒投保（生日後保費會漲）</li><li>健康告知隨手記，要核保的先提醒預核保</li><li>車險同一車牌，自動對照上一張保單</li><li>一鍵分享計劃書摘要、保單資訊確認單</li></ul></div>
+      <div class="shot"><img src="../img/shots/zh-hant/ind-Insurance.jpg" width="640" height="1306" alt="保險" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-car" aria-labelledby="tab-car">
+      <div class="txt"><div class="name">新車</div>
+        <div class="terms"><span class="q">意向</span><i aria-hidden="true">→</i><span class="s">成交</span></div>
+        <p class="desc">從到店、報價到交車，一路跟到首保。</p><ul><li>車型庫：報價時選車型，按台數看業績</li><li>落地價：上牌、車險、精品一起算給客戶</li><li>意向品牌、置換舊車、付款方式一起記</li><li>交車後自動提醒首保、到車、每年續保</li><li>車隊、企業採購按台數報價</li><li>每台固定傭金，到手多少一目瞭然</li></ul></div>
+      <div class="shot"><img src="../img/shots/zh-hant/ind-Car.jpg" width="640" height="1306" alt="新車" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-usedcar" aria-labelledby="tab-usedcar">
+      <div class="txt"><div class="name">二手車</div>
+        <div class="terms"><span class="q">意向</span><i aria-hidden="true">→</i><span class="s">成交</span></div>
+        <p class="desc">每台車是一件庫存，誰想要一目瞭然。</p><ul><li>在庫天數，壓久了會提醒</li><li>收購價、利潤自動算</li><li>車源符合哪位客戶的需求，自動列出來</li><li>賣車客戶的車，一鍵加入車源</li><li>定金、尾款分次收，沒收清醒目提示</li><li>賣出後，其他意向客戶自動標「已售他人」</li></ul></div>
+      <div class="shot"><img src="../img/shots/zh-hant/ind-UsedCar.jpg" width="640" height="1306" alt="二手車" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-realestate" aria-labelledby="tab-realestate">
+      <div class="txt"><div class="name">房產</div>
+        <div class="terms"><span class="q">有意向</span><i aria-hidden="true">→</i><span class="s">成交</span></div>
+        <p class="desc">房源、業主、帶看，按套數看業績。</p><ul><li>戶型、區域、預算對得上，自動推薦房源</li><li>業主、房東和房源關聯，帶看反饋不漏</li><li>出售、出租分開算傭金</li><li>租約到期前提醒，續租不錯過</li><li>門牌號、業主底價只有你看得到</li><li>一鍵生成房源海報，帶地圖位置</li></ul></div>
+      <div class="shot"><img src="../img/shots/zh-hant/ind-RealEstate.jpg" width="640" height="1306" alt="房產" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-finance" aria-labelledby="tab-finance">
+      <div class="txt"><div class="name">金融</div>
+        <div class="terms"><span class="q">意向</span><i aria-hidden="true">→</i><span class="s">成交</span></div>
+        <p class="desc">貸款和理財分開記，不混在一起。</p><ul><li>放款額、認購額分開統計</li><li>徵信、風險偏好醒目提示，風險等級不匹配會提醒</li><li>利率、起投、封閉期寫在產品上，一鍵複製給客戶</li><li>理財到期前提醒續投</li><li>按利率估算一年利息或收益</li><li>傭金到賬一鍵標記</li></ul></div>
+      <div class="shot"><img src="../img/shots/zh-hant/ind-Finance.jpg" width="640" height="1306" alt="金融" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-media" aria-labelledby="tab-media">
+      <div class="txt"><div class="name">媒體</div>
+        <div class="terms"><span class="q">方案</span><i aria-hidden="true">→</i><span class="s">簽約</span></div>
+        <p class="desc">按品牌看方案、對接人和投放。</p><ul><li>品牌主頁：方案、對接人、素材、動態都在一頁</li><li>分段投放：一個方案多期、多地區</li><li>備選方案不進統計</li><li>方案素材（圖片、影片）隨方案儲存</li><li>簽約後按期收款，沒到期不催</li><li>品牌總結：卡在哪、下一步做什麼</li></ul></div>
+      <div class="shot"><img src="../img/shots/zh-hant/ind-Media.jpg" width="640" height="1306" alt="媒體" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-services" aria-labelledby="tab-services">
+      <div class="txt"><div class="name">服務</div>
+        <div class="terms"><span class="q">報價</span><i aria-hidden="true">→</i><span class="s">簽約</span></div>
+        <p class="desc">每個項目一頁：階段、驗收、收款。</p><ul><li>階段驗收後才算待收，不提前催款</li><li>合同增項、減項隨時加</li><li>按月、按季度的合同，到期前提醒續約</li><li>項目地址、對接人、合同檔案都在項目裡</li><li>工期進度條，哪個階段卡住了一眼看到</li><li>合作確認函一鍵分享</li></ul></div>
+      <div class="shot"><img src="../img/shots/zh-hant/ind-Services.jpg" width="640" height="1306" alt="服務" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-wholesale" aria-labelledby="tab-wholesale">
+      <div class="txt"><div class="name">批發</div>
+        <div class="terms"><span class="q">報價</span><i aria-hidden="true">→</i><span class="s">下單</span></div>
+        <p class="desc">老客戶「再來一單」，帳期到了提醒收款。</p><ul><li>照上次下單：商品、數量、價格一鍵填好</li><li>月結、30 / 60 天帳期，到期提醒收款</li><li>多張單合併，出對帳單</li><li>低於起訂量提醒，庫存狀態隨手改</li><li>按客戶的進貨週期提醒補貨</li><li>開票狀態一鍵標記</li></ul></div>
+      <div class="shot"><img src="../img/shots/zh-hant/ind-Products.jpg" width="640" height="1306" alt="批發" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-beauty" aria-labelledby="tab-beauty">
+      <div class="txt"><div class="name">美業</div>
+        <div class="terms"><span class="q">意向</span><i aria-hidden="true">→</i><span class="s">成交</span></div>
+        <p class="desc">次卡、儲值卡，到店核銷一次一點。</p><ul><li>剩幾次、餘額多少，一眼看到</li><li>到店一鍵核銷，快用完提醒續卡</li><li>禁忌、過敏醒目提示，推薦項目自動避開</li><li>按護理週期提醒「該回店了」</li><li>卡項到期前一個月提醒</li><li>抽成自動算，到手多少清楚</li></ul></div>
+      <div class="shot"><img src="../img/shots/zh-hant/ind-Beauty.jpg" width="640" height="1306" alt="美業" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-other" aria-labelledby="tab-other">
+      <div class="txt"><div class="name">其他</div>
+        <div class="terms"><span class="q">意向</span><i aria-hidden="true">→</i><span class="s">成交</span></div>
+        <p class="desc">你的行業不在上面？叫法和欄位你說了算。</p><ul><li>產品叫什麼、成交叫什麼，自己定</li><li>同款反復賣、每單定制，兩種都行</li><li>客戶記哪幾項，自己選</li><li>報價、成交、分次收款，功能一樣不少</li><li>語音、提醒、總結照樣能用</li><li>換行業時，各行業資料分開儲存</li></ul></div>
+      <div class="shot"><img src="../img/shots/zh-hant/ind-Other.jpg" width="640" height="1306" alt="其他" loading="lazy" decoding="async"></div>
+    </div></div>
+</div></section>
+<section id="simple"><div class="wrap">
+  <div class="head"><div class="eyebrow">簡單</div><h2>打開就能用。</h2><p>不是又一套要培訓才會用的系統。新手拿到手，五分鐘就能記下第一位客戶。</p></div>
+  <div class="grid two"><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 11.5a3.75 3.75 0 1 0 0-7.5a3.75 3.75 0 0 0 0 7.5zM4.5 20.5c.9-3.6 3.9-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></div><h3>不用註冊</h3><p>沒有帳號、沒有密碼。打開 App，選好行業，就開始。</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></svg></div><h3>選行業，自動配好</h3><p>叫法、客戶欄位、追蹤間隔、傭金方式，都按你的行業設好預設值。</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.6-6.6z"/></svg></div><h3>像發消息一樣記</h3><p>寫一句話，點發送。待辦、附件、報價都在同一個輸入欄裡。</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></div><h3>一個按鈕</h3><p>右下角：點一下說話，按住新增客戶、待辦或產品。</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3.5h12.5a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H5zM11.5 11a2.4 2.4 0 1 0 0-4.8a2.4 2.4 0 0 0 0 4.8zM7.8 16.8c.8-1.9 2.1-2.8 3.7-2.8s2.9.9 3.7 2.8"/></svg></div><h3>客戶一下子導進來</h3><p>從通訊錄、名片或 Excel 表格匯入，不用一個個重新輸。</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.8 1.8H4.2zM10 21h4"/></svg></div><h3>不打開也知道</h3><p>小工具和鎖定畫面：今天要做的、該追蹤的人，一眼看到。</p></div></div>
+</div></section>
+<section id="looks"><div class="wrap">
+  <div class="head"><div class="eyebrow">深色與淺色</div><h2>白天黑夜，都順眼。</h2><p>跟隨系統自動切換，8 種強調色任你挑。看著舒服，才會天天打開。</p></div>
+  <div class="pair">
+    <figure><img src="../img/shots/zh-hant/home.jpg" width="640" height="1306" alt="深色" loading="lazy" decoding="async"><figcaption>深色</figcaption></figure>
+    <figure><img src="../img/shots/zh-hant/home-light.jpg" width="640" height="1306" alt="淺色" loading="lazy" decoding="async"><figcaption>淺色</figcaption></figure>
+  </div>
+</div></section>
+<section id="privacy"><div class="wrap">
+  <div class="head"><div class="eyebrow">隱私</div><h2>你的客戶，只屬於你。</h2><p>客戶是你吃飯的本錢。它們存在你自己的 iCloud 裡，我們看不到。</p></div>
+  <div class="privacy">
+    <div class="pshot"><img src="../img/shots/zh-hant/privacy.jpg" width="640" height="1306" alt="你的客戶，只屬於你。" loading="lazy" decoding="async"></div>
+    <ul class="plist"><li><b>存在你自己的 iCloud</b><span>客戶資料只在你的設備和你的 iCloud 之間同步，不經過我們的服務器。</span></li><li><b>不追蹤、沒有廣告</b><span>不收集你的使用資料，也不賣給任何人。</span></li><li><b>智慧在手機上運行</b><span>總結、語音、寫消息都在 iPhone 上完成，內容不上傳。</span></li><li><b>Face ID 鎖</b><span>打開 App 先驗證，切到後台自動蓋住。</span></li><li><b>永遠拿得走</b><span>訂閱到期也不鎖資料，隨時匯出表格；刪錯了 30 天內能恢復。</span></li></ul>
+  </div>
+</div></section>
+<section id="more"><div class="wrap">
+  <div class="head"><div class="eyebrow">還有這些</div><h2>銷售每天用得上的小事。</h2></div>
+  <div class="grid two"><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 3.5h3.3l1.7 4.4-2.2 1.4a11.5 11.5 0 0 0 6.4 6.4l1.4-2.2 4.4 1.7v3.3a1.6 1.6 0 0 1-1.7 1.6A15.5 15.5 0 0 1 3.9 5.2 1.6 1.6 0 0 1 5.5 3.5z"/></svg></div><h3>通話後記一筆</h3><p>從 App 撥號，掛了電話，動態島就提醒你記下來。</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8.5L19 7.5V21H6zM14 3v5h5M9 13h7M9 16.5h5"/></svg></div><h3>報價單、成交單</h3><p>一鍵生成正式單據或推廣海報，發給客戶。</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6.5h18v11H3zM12 14.8a2.8 2.8 0 1 0 0-5.6a2.8 2.8 0 0 0 0 5.6zM6 9.5v5M18 9.5v5"/></svg></div><h3>分次收款與帳期</h3><p>定金、尾款、月結，誰還欠多少、哪天到期，清清楚楚。</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1 0 18a9 9 0 0 1 0-18zM12 7.5a4.5 4.5 0 1 1 0 9a4.5 4.5 0 0 1 0-9zM12 11.2a.8.8 0 1 1 0 1.6a.8.8 0 0 1 0-1.6z"/></svg></div><h3>銷售目標</h3><p>按月、季、年設目標，達成那一刻放一場煙花。</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1 0 18a9 9 0 0 1 0-18zM3 12h18M12 3c2.8 2.6 2.8 15.4 0 18M12 3c-2.8 2.6-2.8 15.4 0 18"/></svg></div><h3>5 種語言</h3><p>繁體、簡體中文、英文、日文、韓文，幣種隨你選。</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 10.5h14v10H5zM8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></div><h3>一個人用，就夠了</h3><p>不用公司開通、不用管理員，你的客戶本只屬於你。</p></div></div>
+</div></section>
+<section class="closing" id="download"><div class="wrap">
+  <img class="appicon" src="../img/icon.png" width="96" height="96" alt="">
+  <h2>每一位客戶，<br class="m"><em>都記得。</em></h2><p>免費下載，20 位客戶以內一直免費。</p><div class="cta"><span class="btn fill" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.62c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.19-1.73-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.74 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.87.69 1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.32-.89-2.34-3.53zM14.18 6.15c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.55 1.31-.56.65-1.05 1.68-.92 2.67.97.08 1.96-.49 2.57-1.22z"/></svg> App Store · 即將上架</span></div>
+</div></section>
+</main>
   <footer>
     <div class="wrap">
       <span>© 2026 MemoPoint</span>
       <nav>
         <a href="privacy.html">隱私政策</a>
         <a href="terms.html">使用條款</a>
-        <a href="support.html">支援與反饋</a>
+        <a href="support.html">支援</a>
       </nav>
     </div>
   </footer>

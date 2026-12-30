@@ -1,16 +1,9 @@
-// 深浅色切换（记住选择；没选过就跟随系统）
+// MemoPoint 官网：语言菜单、销售的一天（滚到哪一步换哪一张）、行业切换（支持 /#insurance 直达）
 (function () {
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
-  var root = document.documentElement;
-  var btn = document.querySelector(".theme-btn");
-  if (btn) btn.addEventListener("click", function () {
-    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    store("theme", next);
-  });
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
-    if (!store("theme")) root.setAttribute("data-theme", e.matches ? "dark" : "light");
-  });
+
+  // AI 图标的渐变
+  document.body.insertAdjacentHTML("afterbegin", '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="aig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5e9cff"/><stop offset=".55" stop-color="#bf5af2"/><stop offset="1" stop-color="#ff6a45"/></linearGradient></defs></svg>');
 
   // 语言菜单：记住选择（下次打开根目录时直接去这个语言）；点别处收起
   var langMenu = document.querySelector(".lang-menu");
@@ -22,14 +15,24 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") langMenu.removeAttribute("open"); });
   }
 
-  // 导航栏滚动后出现细线
-  var nav = document.querySelector(".nav");
-  var onScroll = function () { nav && nav.classList.toggle("scrolled", window.scrollY > 8); };
-  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  // 销售的一天
+  var steps = Array.prototype.slice.call(document.querySelectorAll(".step"));
+  var screens = Array.prototype.slice.call(document.querySelectorAll(".stack img"));
+  function step(i) {
+    steps.forEach(function (s, k) { s.classList.toggle("on", k === i); });
+    screens.forEach(function (m, k) { m.classList.toggle("on", k === i); });
+  }
+  steps.forEach(function (s, i) { s.addEventListener("click", function () { step(i); }); });
+  if ("IntersectionObserver" in window && steps.length) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) step(Number(e.target.getAttribute("data-i"))); });
+    }, { rootMargin: "-45% 0px -45% 0px" });
+    steps.forEach(function (s) { io.observe(s); });
+  }
 
-  // 行业 Tab
-  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
-  function select(tab, focus) {
+  // 行业切换
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.bar [role="tab"]'));
+  function select(tab, focus, keepHash) {
     tabs.forEach(function (t) {
       var on = t === tab;
       t.setAttribute("aria-selected", on ? "true" : "false");
@@ -38,8 +41,9 @@
       if (panel) panel.classList.toggle("active", on);
     });
     if (focus) tab.focus();
-    tab.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
-    if (location.hash !== "#" + tab.id.replace("tab-", "")) history.replaceState(null, "", "#" + tab.id.replace("tab-", ""));
+    var bar = tab.parentElement.parentElement;
+    if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: tab.offsetLeft - bar.clientWidth / 2 + tab.offsetWidth / 2, behavior: "smooth" });
+    if (!keepHash) history.replaceState(null, "", "#" + tab.id.replace("tab-", ""));
   }
   tabs.forEach(function (t, i) {
     t.addEventListener("click", function () { select(t); });
@@ -48,24 +52,18 @@
       if (e.key === "ArrowLeft") select(tabs[(i - 1 + tabs.length) % tabs.length], true);
     });
   });
-  // 支持直接链接到某个行业：/#insurance
   function openFromHash() {
     var tab = document.getElementById("tab-" + location.hash.slice(1));
     if (!tab) return;
-    select(tab);
+    select(tab, false, true);
     setTimeout(function () { document.getElementById("industries").scrollIntoView(); }, 0);
   }
   openFromHash();
   addEventListener("hashchange", openFromHash);
 
-  // 滚动出现
-  var items = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { rootMargin: "0px 0px -8% 0px" });
-    items.forEach(function (el) { io.observe(el); });
-  } else {
-    items.forEach(function (el) { el.classList.add("in"); });
+  // 截图预览用：?static 关闭过渡
+  if (location.search.indexOf("static") >= 0) {
+    document.documentElement.classList.add("static");
+    document.querySelectorAll('img[loading="lazy"]').forEach(function (i) { i.loading = "eager"; });
   }
 })();

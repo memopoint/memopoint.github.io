@@ -3,87 +3,22 @@
 <head>
   <title>{{UI:title}}</title>
   <meta name="description" content="{{UI:description}}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MemoPoint">
+  <meta property="og:locale" content="{{UI:og_locale}}">
   <meta property="og:title" content="{{UI:title}}">
   <meta property="og:description" content="{{UI:og_description}}">
-  <meta property="og:image" content="{{SITE}}img/icon.png">
   <meta property="og:url" content="{{CANONICAL}}">
-  <meta property="og:locale" content="{{UI:og_locale}}">
+  <meta property="og:image" content="{{SITE}}img/icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="apple-itunes-app" content="app-id=6849217803">
 {{HEAD}}
 </head>
-<body>
+<body class="home">
 {{NAV}}
-
-  <main>
-    <section class="hero">
-      <div class="wrap">
-        <div>
-          <span class="eyebrow">{{UI:eyebrow}}</span>
-          <h1>{{UI:hero_title}}</h1>
-          <p class="lead">{{UI:hero_lead}}</p>
-          <div class="cta">
-            <a class="btn btn-dark" href="#download">{{APPLE}} App Store <span class="soon">{{UI:soon}}</span></a>
-            <a class="btn btn-ghost" href="#industries">{{UI:see_industry}}</a>
-          </div>
-          <p class="note">{{UI:hero_note}}</p>
-        </div>
-        <div class="hero-phones">
-          {{HERO1}}
-          {{HERO2}}
-        </div>
-      </div>
-    </section>
-
-    <section id="features">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="kicker">{{UI:features_kicker}}</div>
-          <h2>{{UI:features_title}}</h2>
-          <p>{{UI:features_lead}}</p>
-        </div>
-        {{FEATURES}}
-      </div>
-    </section>
-
-    <section id="industries" class="industries">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="kicker">{{UI:industries_kicker}}</div>
-          <h2>{{UI:industries_title}}</h2>
-          <p>{{UI:industries_lead}}</p>
-        </div>
-        <div class="tabs reveal" role="tablist" aria-label="{{UI:industries_aria}}">
-          {{TABS}}
-        </div>
-        {{PANELS}}
-      </div>
-    </section>
-
-    <section id="privacy">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="kicker">{{UI:privacy_kicker}}</div>
-          <h2>{{UI:privacy_title}}</h2>
-          <p>{{UI:privacy_lead}}</p>
-        </div>
-        <div class="privacy-grid reveal">
-          {{PRIVACY_CARDS}}
-        </div>
-      </div>
-    </section>
-
-    <section id="download" class="final">
-      <div class="wrap reveal">
-        <img class="icon l" src="{{BASE}}img/icon.png" alt="{{UI:icon_alt}}">
-        <img class="icon d" src="{{BASE}}img/icon-dark.png" alt="{{UI:icon_alt}}">
-        <h2>{{UI:final_title}}</h2>
-        <p>{{UI:final_lead}}</p>
-        <div class="cta">
-          <a class="btn btn-dark" href="#download" aria-disabled="true">{{APPLE}} App Store <span class="soon">{{UI:soon}}</span></a>
-        </div>
-      </div>
-    </section>
-  </main>
-
+<main>
+{{MAIN}}
+</main>
 {{FOOTER}}
 </body>
 </html>

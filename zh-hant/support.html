@@ -1,22 +1,24 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-  <title>支援與反饋 — MemoPoint</title>
+  <title>支援 — MemoPoint</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
   <link rel="icon" href="../favicon.png">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="canonical" href="https://memopoint.app/zh-hant/support.html">
   <link rel="alternate" hreflang="en" href="https://memopoint.app/support.html">
   <link rel="alternate" hreflang="zh-hans" href="https://memopoint.app/zh-hans/support.html">
   <link rel="alternate" hreflang="zh-hant" href="https://memopoint.app/zh-hant/support.html">
+  <link rel="alternate" hreflang="ja" href="https://memopoint.app/ja/support.html">
+  <link rel="alternate" hreflang="ko" href="https://memopoint.app/ko/support.html">
   <link rel="alternate" hreflang="x-default" href="https://memopoint.app/support.html">
   <script>
     // 语言：只在默认（英文）页面上按浏览器语言 / 上次的选择自动跳到对应版本；直接打开其他语言的链接不跳
     (function () {
-      var avail = {"en": "", "zh-hans": "zh-hans/", "zh-hant": "zh-hant/"}, cur = "zh-hant", page = "support.html", root = "../";
+      var avail = {"en": "", "zh-hans": "zh-hans/", "zh-hant": "zh-hant/", "ja": "ja/", "ko": "ko/"}, cur = "zh-hant", page = "support.html", root = "../";
       if (cur !== "en") return;
       var saved = null; try { saved = localStorage.getItem("lang"); } catch (e) {}
       function go(code) { if (code !== cur && avail[code] !== undefined) { location.replace(root + avail[code] + page + location.hash); return true; } return false; }
@@ -29,12 +31,6 @@
         if (go(c)) return;
       }
     })();
-    // 深浅色：在页面画出来之前决定，避免闪一下
-    (function () {
-      var t = null; try { t = localStorage.getItem("theme"); } catch (e) {}
-      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", t);
-    })();
   </script>
   <link rel="stylesheet" href="../style.css">
 
@@ -42,28 +38,28 @@
 <body>
   <header class="nav">
     <div class="wrap">
-      <a class="brand" href="./"><img src="../img/icon.png" alt="">MemoPoint</a>
+      <a class="brand" href="./"><img src="../img/icon.png" alt="" width="22" height="22">MemoPoint</a>
       <nav class="nav-links">
-        <a href="./#features">功能</a>
+        <a href="./#day">銷售的一天</a>
+        <a href="./#ai">智慧</a>
         <a href="./#industries">行業</a>
         <a href="./#privacy">隱私</a>
         <a href="support.html">支援</a>
       </nav>
       <details class="lang-menu">
         <summary aria-label="語言">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
           <span>繁中</span>
         </summary>
         <div class="lang-list" role="menu">
           <a role="menuitem" href="../support.html" data-lang="en" lang="en">English</a>
           <a role="menuitem" href="../zh-hans/support.html" data-lang="zh-hans" lang="zh-hans">简体中文</a>
           <a role="menuitem" href="../zh-hant/support.html" data-lang="zh-hant" aria-current="true" lang="zh-hant">繁體中文</a>
+          <a role="menuitem" href="../ja/support.html" data-lang="ja" lang="ja">日本語</a>
+          <a role="menuitem" href="../ko/support.html" data-lang="ko" lang="ko">한국어</a>
         </div>
       </details>
-      <button class="theme-btn" aria-label="切換深淺色">
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
-        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
-      </button>
+      <a class="get" href="./#download">下載</a>
     </div>
   </header>
 
@@ -122,7 +118,7 @@
       <nav>
         <a href="privacy.html">隱私政策</a>
         <a href="terms.html">使用條款</a>
-        <a href="support.html">支援與反饋</a>
+        <a href="support.html">支援</a>
       </nav>
     </div>
   </footer>

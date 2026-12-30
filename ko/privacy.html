@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <title>개인정보 처리방침 — MemoPoint</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://memopoint.app/ko/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://memopoint.app/privacy.html">
+  <link rel="alternate" hreflang="zh-hans" href="https://memopoint.app/zh-hans/privacy.html">
+  <link rel="alternate" hreflang="zh-hant" href="https://memopoint.app/zh-hant/privacy.html">
+  <link rel="alternate" hreflang="ja" href="https://memopoint.app/ja/privacy.html">
+  <link rel="alternate" hreflang="ko" href="https://memopoint.app/ko/privacy.html">
+  <link rel="alternate" hreflang="x-default" href="https://memopoint.app/privacy.html">
+  <script>
+    // 语言：只在默认（英文）页面上按浏览器语言 / 上次的选择自动跳到对应版本；直接打开其他语言的链接不跳
+    (function () {
+      var avail = {"en": "", "zh-hans": "zh-hans/", "zh-hant": "zh-hant/", "ja": "ja/", "ko": "ko/"}, cur = "ko", page = "privacy.html", root = "../";
+      if (cur !== "en") return;
+      var saved = null; try { saved = localStorage.getItem("lang"); } catch (e) {}
+      function go(code) { if (code !== cur && avail[code] !== undefined) { location.replace(root + avail[code] + page + location.hash); return true; } return false; }
+      if (saved) { go(saved); return; }
+      var ls = navigator.languages || [navigator.language || ""];
+      for (var i = 0; i < ls.length; i++) {
+        var l = (ls[i] || "").toLowerCase(), c = l.split("-")[0];
+        if (c === "zh") c = /hant|tw|hk|mo/.test(l) && avail["zh-hant"] !== undefined ? "zh-hant" : "zh-hans";
+        if (c === cur) return;
+        if (go(c)) return;
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="../img/icon.png" alt="" width="22" height="22">MemoPoint</a>
+      <nav class="nav-links">
+        <a href="./#day">영업의 하루</a>
+        <a href="./#ai">인텔리전스</a>
+        <a href="./#industries">업종</a>
+        <a href="./#privacy">개인정보</a>
+        <a href="support.html">지원</a>
+      </nav>
+      <details class="lang-menu">
+        <summary aria-label="언어">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+          <span>한국어</span>
+        </summary>
+        <div class="lang-list" role="menu">
+          <a role="menuitem" href="../privacy.html" data-lang="en" lang="en">English</a>
+          <a role="menuitem" href="../zh-hans/privacy.html" data-lang="zh-hans" lang="zh-hans">简体中文</a>
+          <a role="menuitem" href="../zh-hant/privacy.html" data-lang="zh-hant" lang="zh-hant">繁體中文</a>
+          <a role="menuitem" href="../ja/privacy.html" data-lang="ja" lang="ja">日本語</a>
+          <a role="menuitem" href="../ko/privacy.html" data-lang="ko" aria-current="true" lang="ko">한국어</a>
+        </div>
+      </details>
+      <a class="get" href="./#download">다운로드</a>
+    </div>
+  </header>
+
+  <main class="doc">
+    <h1>개인정보 처리방침</h1>
+    <p class="updated">최종 업데이트: 2026년 12월 30일</p>
+
+    <h2>한마디로</h2>
+    <p>MemoPoint는 어떤 데이터도 수집, 추적, 업로드하지 않습니다. 기록한 고객, 팔로업, 거래, 첨부 파일은 내 기기와 내 iCloud 계정에만 저장되며, 저희는 볼 수 없습니다.</p>
+
+    <h2>수집하지 않는 것</h2>
+    <ul>
+      <li>계정이 없습니다. 가입도 로그인도 필요 없습니다.</li>
+      <li>이름, 전화번호, 이메일, 고객 정보를 수집하지 않습니다.</li>
+      <li>제3자 분석, 광고, 추적 도구를 사용하지 않으며, 앱 간 추적도 하지 않습니다.</li>
+      <li>어떤 데이터도 판매하거나 공유하지 않습니다.</li>
+    </ul>
+
+    <h2>데이터 저장 위치</h2>
+    <p>모든 내용은 iPhone 안의 데이터베이스에 저장됩니다. iCloud 동기화를 켜면 내 iCloud 계정의 비공개 데이터베이스에 저장되며, Apple이 암호화하여 보관합니다. 내 Apple 계정만 접근할 수 있고, 저희는 읽을 수 없습니다.</p>
+
+    <h2>기기 내 인텔리전스</h2>
+    <p>Apple Intelligence를 지원하는 기기에서는 요약, 팔로업 제안, 메시지 초안, 매물 소개가 Apple의 기기 내 모델로 iPhone 안에서 만들어지며, 내용이 기기 밖으로 나가지 않습니다. 번역에는 Apple의 기기 내 번역을 사용합니다. 지원하지 않는 기기에서는 앱에 내장된 규칙과 템플릿을 사용합니다.</p>
+
+    <h2>앱이 요청할 수 있는 권한</h2>
+    <ul>
+      <li><b>알림</b>: 할 일, 생일, 갱신 등의 알림을 위해.</li>
+      <li><b>연락처</b>(선택): '연락처에서 가져오기'를 선택할 때만 읽어 고객 정보를 채웁니다.</li>
+      <li><b>카메라·사진</b>(선택): 명함 스캔, 첨부 파일 촬영·선택, 공유 이미지 저장을 위해.</li>
+      <li><b>위치</b>(선택): 장소를 고를 때 지도를 현재 위치로 옮기기 위해서만 사용합니다.</li>
+      <li><b>마이크와 음성 인식</b>(선택): 마이크를 눌러 음성으로 기록할 때만 사용합니다. 음성은 iPhone에서 인식되며, 녹음은 저희에게 전송되지 않습니다.</li>
+      <li><b>Face ID</b>(선택): 앱 잠금을 켰을 때만 사용합니다. Face ID는 iOS가 처리하며, 저희는 생체 정보를 받지 않습니다.</li>
+    </ul>
+    <p>이 모든 것은 기기 안에서만 사용되며 저희에게 전송되지 않습니다. iPhone '설정'에서 언제든 끌 수 있습니다.</p>
+
+    <h2>친구 초대</h2>
+    <p>'친구 초대'를 사용하면 보너스 슬롯을 계산하기 위해 무작위 초대 코드와 사용 기록이 Apple의 CloudKit 공개 데이터베이스에 저장됩니다(익명 iCloud 사용자 식별자와 연결). 고객 정보는 포함되지 않습니다.</p>
+
+    <h2>업데이트 및 서비스 안내</h2>
+    <p>앱은 가끔 memopoint.app에서 작은 설정 파일(업데이트 및 서비스 안내용)을 내려받고, App Store에서 최신 버전 번호를 확인합니다. 이 요청에는 개인정보나 고객 정보가 포함되지 않습니다.</p>
+
+    <h2>구입 및 구독</h2>
+    <p>구독과 구입은 Apple의 App Store가 처리합니다. 저희는 결제 정보를 받지 않습니다.</p>
+
+    <h2>피드백</h2>
+    <p>앱의 '피드백 및 제안'으로 이메일을 보내면, 직접 작성한 내용과 앱이 자동으로 첨부하는 앱 버전, iOS 버전, 기기 모델, 업종, 언어(고객 데이터 제외)를 받습니다. 답장과 앱 개선에만 사용합니다.</p>
+
+    <h2>데이터 삭제</h2>
+    <p>앱에서 언제든 원하는 내용을 삭제할 수 있고, '설정'의 '내 데이터'에서 모두 지울 수도 있습니다. 앱을 삭제하면 기기의 데이터도 함께 삭제됩니다. iCloud의 데이터는 iPhone '설정' › 'Apple 계정' › 'iCloud'에서 관리할 수 있습니다.</p>
+
+    <h2>문의하기</h2>
+    <p>개인정보에 관한 문의는 <a href="mailto:support@memopoint.app">support@memopoint.app</a>로 이메일을 보내 주세요.</p>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>© 2026 MemoPoint</span>
+      <nav>
+        <a href="privacy.html">개인정보 처리방침</a>
+        <a href="terms.html">이용약관</a>
+        <a href="support.html">지원</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+
+</body>
+</html>

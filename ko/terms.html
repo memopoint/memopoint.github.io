@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <title>이용약관 — MemoPoint</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://memopoint.app/ko/terms.html">
+  <link rel="alternate" hreflang="en" href="https://memopoint.app/terms.html">
+  <link rel="alternate" hreflang="zh-hans" href="https://memopoint.app/zh-hans/terms.html">
+  <link rel="alternate" hreflang="zh-hant" href="https://memopoint.app/zh-hant/terms.html">
+  <link rel="alternate" hreflang="ja" href="https://memopoint.app/ja/terms.html">
+  <link rel="alternate" hreflang="ko" href="https://memopoint.app/ko/terms.html">
+  <link rel="alternate" hreflang="x-default" href="https://memopoint.app/terms.html">
+  <script>
+    // 语言：只在默认（英文）页面上按浏览器语言 / 上次的选择自动跳到对应版本；直接打开其他语言的链接不跳
+    (function () {
+      var avail = {"en": "", "zh-hans": "zh-hans/", "zh-hant": "zh-hant/", "ja": "ja/", "ko": "ko/"}, cur = "ko", page = "terms.html", root = "../";
+      if (cur !== "en") return;
+      var saved = null; try { saved = localStorage.getItem("lang"); } catch (e) {}
+      function go(code) { if (code !== cur && avail[code] !== undefined) { location.replace(root + avail[code] + page + location.hash); return true; } return false; }
+      if (saved) { go(saved); return; }
+      var ls = navigator.languages || [navigator.language || ""];
+      for (var i = 0; i < ls.length; i++) {
+        var l = (ls[i] || "").toLowerCase(), c = l.split("-")[0];
+        if (c === "zh") c = /hant|tw|hk|mo/.test(l) && avail["zh-hant"] !== undefined ? "zh-hant" : "zh-hans";
+        if (c === cur) return;
+        if (go(c)) return;
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="../img/icon.png" alt="" width="22" height="22">MemoPoint</a>
+      <nav class="nav-links">
+        <a href="./#day">영업의 하루</a>
+        <a href="./#ai">인텔리전스</a>
+        <a href="./#industries">업종</a>
+        <a href="./#privacy">개인정보</a>
+        <a href="support.html">지원</a>
+      </nav>
+      <details class="lang-menu">
+        <summary aria-label="언어">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+          <span>한국어</span>
+        </summary>
+        <div class="lang-list" role="menu">
+          <a role="menuitem" href="../terms.html" data-lang="en" lang="en">English</a>
+          <a role="menuitem" href="../zh-hans/terms.html" data-lang="zh-hans" lang="zh-hans">简体中文</a>
+          <a role="menuitem" href="../zh-hant/terms.html" data-lang="zh-hant" lang="zh-hant">繁體中文</a>
+          <a role="menuitem" href="../ja/terms.html" data-lang="ja" lang="ja">日本語</a>
+          <a role="menuitem" href="../ko/terms.html" data-lang="ko" aria-current="true" lang="ko">한국어</a>
+        </div>
+      </details>
+      <a class="get" href="./#download">다운로드</a>
+    </div>
+  </header>
+
+  <main class="doc">
+    <h1>이용약관</h1>
+    <p class="updated">최종 업데이트: 2026년 12월 9일</p>
+
+    <h2>사용권 계약</h2>
+    <p>MemoPoint는 Apple의 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">표준 최종 사용자 사용권 계약(EULA)</a>에 따라 제공됩니다. 이 페이지는 구독과 앱 작동 방식에 대한 내용을 보충합니다.</p>
+
+    <h2>무료 버전과 Pro</h2>
+    <ul>
+      <li>무료 버전에는 기록, 알림, 집계, 내보내기 기능이 모두 포함되며, 활성 고객 수에 제한이 있습니다(친구를 초대하면 늘릴 수 있습니다).</li>
+      <li>MemoPoint Pro는 고객 수 제한을 없애며, 월간·연간 자동 갱신 구독과 일회성 구입으로 제공됩니다. 가격은 해당 지역의 App Store에 표시됩니다.</li>
+    </ul>
+
+    <h2>자동 갱신 구독</h2>
+    <ul>
+      <li>구입을 확인하면 Apple 계정으로 결제됩니다.</li>
+      <li>현재 기간이 끝나기 24시간 전까지 자동 갱신을 끄지 않으면 구독은 자동으로 갱신되며, 종료 전 24시간 이내에 결제됩니다.</li>
+      <li>구독은 iPhone '설정' › 'Apple 계정' › '구독'에서 관리하거나 취소할 수 있습니다.</li>
+      <li>무료 체험이 제공되는 경우, 구독을 구입하면 남은 체험 기간은 소멸됩니다.</li>
+    </ul>
+
+    <h2>구독이 끝나면</h2>
+    <p>구독이 끝나도 데이터가 잠기거나 삭제되지 않습니다. 보기, 편집, 팔로업 기록, 알림 설정, 내보내기는 그대로 할 수 있으며, 새 고객 추가만 무료 버전의 한도로 돌아갑니다.</p>
+
+    <h2>내 데이터</h2>
+    <p>MemoPoint에 기록한 모든 내용은 사용자의 것이며, 사용자가 직접(내 기기와 내 iCloud에) 보관합니다. 보관하는 고객 정보가 현지 법령을 준수하는지 확인하고, 기기를 안전하게 관리해 주세요.</p>
+
+    <h2>문의하기</h2>
+    <p>문의 사항은 <a href="mailto:support@memopoint.app">support@memopoint.app</a>로 이메일을 보내 주세요.</p>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>© 2026 MemoPoint</span>
+      <nav>
+        <a href="privacy.html">개인정보 처리방침</a>
+        <a href="terms.html">이용약관</a>
+        <a href="support.html">지원</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+
+</body>
+</html>

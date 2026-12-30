@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <title>지원 — MemoPoint</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://memopoint.app/ko/support.html">
+  <link rel="alternate" hreflang="en" href="https://memopoint.app/support.html">
+  <link rel="alternate" hreflang="zh-hans" href="https://memopoint.app/zh-hans/support.html">
+  <link rel="alternate" hreflang="zh-hant" href="https://memopoint.app/zh-hant/support.html">
+  <link rel="alternate" hreflang="ja" href="https://memopoint.app/ja/support.html">
+  <link rel="alternate" hreflang="ko" href="https://memopoint.app/ko/support.html">
+  <link rel="alternate" hreflang="x-default" href="https://memopoint.app/support.html">
+  <script>
+    // 语言：只在默认（英文）页面上按浏览器语言 / 上次的选择自动跳到对应版本；直接打开其他语言的链接不跳
+    (function () {
+      var avail = {"en": "", "zh-hans": "zh-hans/", "zh-hant": "zh-hant/", "ja": "ja/", "ko": "ko/"}, cur = "ko", page = "support.html", root = "../";
+      if (cur !== "en") return;
+      var saved = null; try { saved = localStorage.getItem("lang"); } catch (e) {}
+      function go(code) { if (code !== cur && avail[code] !== undefined) { location.replace(root + avail[code] + page + location.hash); return true; } return false; }
+      if (saved) { go(saved); return; }
+      var ls = navigator.languages || [navigator.language || ""];
+      for (var i = 0; i < ls.length; i++) {
+        var l = (ls[i] || "").toLowerCase(), c = l.split("-")[0];
+        if (c === "zh") c = /hant|tw|hk|mo/.test(l) && avail["zh-hant"] !== undefined ? "zh-hant" : "zh-hans";
+        if (c === cur) return;
+        if (go(c)) return;
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="../img/icon.png" alt="" width="22" height="22">MemoPoint</a>
+      <nav class="nav-links">
+        <a href="./#day">영업의 하루</a>
+        <a href="./#ai">인텔리전스</a>
+        <a href="./#industries">업종</a>
+        <a href="./#privacy">개인정보</a>
+        <a href="support.html">지원</a>
+      </nav>
+      <details class="lang-menu">
+        <summary aria-label="언어">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+          <span>한국어</span>
+        </summary>
+        <div class="lang-list" role="menu">
+          <a role="menuitem" href="../support.html" data-lang="en" lang="en">English</a>
+          <a role="menuitem" href="../zh-hans/support.html" data-lang="zh-hans" lang="zh-hans">简体中文</a>
+          <a role="menuitem" href="../zh-hant/support.html" data-lang="zh-hant" lang="zh-hant">繁體中文</a>
+          <a role="menuitem" href="../ja/support.html" data-lang="ja" lang="ja">日本語</a>
+          <a role="menuitem" href="../ko/support.html" data-lang="ko" aria-current="true" lang="ko">한국어</a>
+        </div>
+      </details>
+      <a class="get" href="./#download">다운로드</a>
+    </div>
+  </header>
+
+  <main class="doc">
+    <h1>지원</h1>
+    <p class="updated">문제를 발견했거나 아이디어가 있다면 들려주세요.</p>
+
+    <h2>문의하기</h2>
+    <p>앱 '설정' › '피드백 및 제안'에서 스크린샷과 함께 메시지를 보낼 수 있습니다. 이메일 <a href="mailto:support@memopoint.app">support@memopoint.app</a>로도 받고 있으며, 최대한 빨리 답장드리겠습니다.</p>
+
+    <h2>자주 묻는 질문</h2>
+    <details>
+      <summary>계정을 만들어야 하나요?</summary>
+      <p>아니요. 앱을 열면 바로 시작할 수 있습니다. 계정도 로그인도 없습니다.</p>
+    </details>
+    <details>
+      <summary>데이터는 어디에 저장되나요? 볼 수 있나요?</summary>
+      <p>데이터는 iPhone 안에, iCloud를 켠 경우 내 iCloud의 비공개 데이터베이스에 저장됩니다. 저희 서버에는 데이터가 없으며, 볼 수도 없습니다.</p>
+    </details>
+    <details>
+      <summary>새 iPhone으로 데이터를 옮길 수 있나요?</summary>
+      <p>새 iPhone에서 같은 Apple 계정으로 로그인하고 iCloud를 켠 뒤 MemoPoint를 설치하면 데이터가 자동으로 동기화됩니다. '설정' › '데이터 내보내기'에서 언제든 CSV 백업도 만들 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>무료 버전에는 무엇이 포함되나요?</summary>
+      <p>모든 기능을 쓸 수 있으며, 활성 고객 수에 제한이 있습니다. 휴면 고객은 세지 않고, 친구를 초대하면 슬롯이 늘어납니다. 더 필요하면 Pro로 업그레이드하세요.</p>
+    </details>
+    <details>
+      <summary>구독이 끝나면 데이터가 잠기나요?</summary>
+      <p>아니요. 보기, 편집, 기록, 내보내기는 그대로 할 수 있으며, 새 고객 추가만 무료 버전의 한도로 돌아갑니다.</p>
+    </details>
+    <details>
+      <summary>내 업종이 목록에 없어요. 무엇을 골라야 하나요?</summary>
+      <p>'기타'를 고르세요. 같은 상품을 반복해서 판다면 '기타(같은 상품)', 고객마다 맞춤으로 만든다면 '기타(맞춤)'입니다. 이어서 세 가지 질문(파는 것의 이름, 성사의 이름, 고객에 대해 기록할 것)에 답하면 앱이 내 용어를 사용합니다.</p>
+    </details>
+    <details>
+      <summary>업종을 바꿀 수 있나요? 데이터가 사라지나요?</summary>
+      <p>'설정' › '업종 및 영업'에서 언제든 바꿀 수 있습니다. 데이터는 업종별로 따로 보관되며, 다시 돌아오면 그대로 있습니다.</p>
+    </details>
+    <details>
+      <summary>고객이나 기록을 실수로 삭제했어요.</summary>
+      <p>삭제한 항목은 '설정' › '최근 삭제된 항목'에 30일 동안 남아 있으며, 언제든 복구할 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>AI 요약 때문에 데이터가 업로드되나요?</summary>
+      <p>아니요. Apple Intelligence를 지원하는 iPhone에서는 요약이 기기에서 만들어지고, 지원하지 않는 iPhone에서는 내장 템플릿을 사용합니다. 둘 다 완전히 오프라인입니다.</p>
+    </details>
+    <details>
+      <summary>구독을 취소하려면 어떻게 하나요?</summary>
+      <p>iPhone '설정' › 'Apple 계정' › '구독'에서 MemoPoint를 찾아 관리하거나 취소하세요.</p>
+    </details>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>© 2026 MemoPoint</span>
+      <nav>
+        <a href="privacy.html">개인정보 처리방침</a>
+        <a href="terms.html">이용약관</a>
+        <a href="support.html">지원</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <title>MemoPoint：顧客フォロー手帳 — すべての顧客を、覚えている。</title>
+  <meta name="description" content="営業担当が自分のために持つ顧客手帳。ひと言話せば記録、フォローや入金の時期をお知らせ。商談中の案件も今月の収入もひと目で。Apple Intelligence はデバイス上で動作し、データはあなたの iCloud に。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MemoPoint">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="MemoPoint：顧客フォロー手帳 — すべての顧客を、覚えている。">
+  <meta property="og:description" content="ひと言話せば、記録完了。営業担当のための顧客手帳。">
+  <meta property="og:url" content="https://memopoint.app/ja/">
+  <meta property="og:image" content="https://memopoint.app/img/icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="apple-itunes-app" content="app-id=6849217803">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://memopoint.app/ja/">
+  <link rel="alternate" hreflang="en" href="https://memopoint.app/">
+  <link rel="alternate" hreflang="zh-hans" href="https://memopoint.app/zh-hans/">
+  <link rel="alternate" hreflang="zh-hant" href="https://memopoint.app/zh-hant/">
+  <link rel="alternate" hreflang="ja" href="https://memopoint.app/ja/">
+  <link rel="alternate" hreflang="ko" href="https://memopoint.app/ko/">
+  <link rel="alternate" hreflang="x-default" href="https://memopoint.app/">
+  <script>
+    // 语言：只在默认（英文）页面上按浏览器语言 / 上次的选择自动跳到对应版本；直接打开其他语言的链接不跳
+    (function () {
+      var avail = {"en": "", "zh-hans": "zh-hans/", "zh-hant": "zh-hant/", "ja": "ja/", "ko": "ko/"}, cur = "ja", page = "", root = "../";
+      if (cur !== "en") return;
+      var saved = null; try { saved = localStorage.getItem("lang"); } catch (e) {}
+      function go(code) { if (code !== cur && avail[code] !== undefined) { location.replace(root + avail[code] + page + location.hash); return true; } return false; }
+      if (saved) { go(saved); return; }
+      var ls = navigator.languages || [navigator.language || ""];
+      for (var i = 0; i < ls.length; i++) {
+        var l = (ls[i] || "").toLowerCase(), c = l.split("-")[0];
+        if (c === "zh") c = /hant|tw|hk|mo/.test(l) && avail["zh-hant"] !== undefined ? "zh-hant" : "zh-hans";
+        if (c === cur) return;
+        if (go(c)) return;
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../style.css">
+
+</head>
+<body class="home">
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="../img/icon.png" alt="" width="22" height="22">MemoPoint</a>
+      <nav class="nav-links">
+        <a href="./#day">営業の一日</a>
+        <a href="./#ai">インテリジェンス</a>
+        <a href="./#industries">業種</a>
+        <a href="./#privacy">プライバシー</a>
+        <a href="support.html">サポート</a>
+      </nav>
+      <details class="lang-menu">
+        <summary aria-label="言語">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+          <span>日本語</span>
+        </summary>
+        <div class="lang-list" role="menu">
+          <a role="menuitem" href=".././" data-lang="en" lang="en">English</a>
+          <a role="menuitem" href="../zh-hans/./" data-lang="zh-hans" lang="zh-hans">简体中文</a>
+          <a role="menuitem" href="../zh-hant/./" data-lang="zh-hant" lang="zh-hant">繁體中文</a>
+          <a role="menuitem" href="../ja/./" data-lang="ja" aria-current="true" lang="ja">日本語</a>
+          <a role="menuitem" href="../ko/./" data-lang="ko" lang="ko">한국어</a>
+        </div>
+      </details>
+      <a class="get" href="./#download">ダウンロード</a>
+    </div>
+  </header>
+
+<main>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">MemoPoint</div>
+    <h1>すべての顧客を、<br class="m"><em>覚えている。</em></h1>
+    <p class="sub">営業担当が自分のために持つ顧客手帳。<b>ひと言話せば記録、時間になればお知らせ。</b>商談中の相手も、入金待ちも、今月の収入も、開けばすぐわかります。</p>
+    <div class="cta"><span class="btn fill" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.62c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.19-1.73-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.74 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.87.69 1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.32-.89-2.34-3.53zM14.18 6.15c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.55 1.31-.56.65-1.05 1.68-.92 2.67.97.08 1.96-.49 2.57-1.22z"/></svg> App Store · 近日公開</span><a class="link" href="#day">営業の一日を見る</a></div>
+  </div>
+  <div class="trio">
+    <img class="side" src="../img/shots/ja/home.jpg" width="640" height="1306" alt="ホーム：今日やること" decoding="async">
+    <img class="center" src="../img/shots/ja/client.jpg" width="640" height="1306" alt="顧客ページ" decoding="async">
+    <img class="side" src="../img/shots/ja/log.jpg" width="640" height="1306" alt="フォローを記録" decoding="async">
+  </div>
+</header>
+<section id="day"><div class="wrap">
+  <div class="head"><div class="eyebrow">営業の一日</div><h2>朝から夜まで、代わりに覚えています。</h2><p>保険営業・山田 翔さんの一日。顧客の佐藤 美咲さんが、今日の午後ご主人と一緒に重大疾病の設計書を見に来ます。</p></div>
+  <div class="story"><div class="steps"><div class="step on" data-i="0"><div class="t">9:00</div><h3>アプリを開けば、今日やることはもう並んでいる。</h3><p>午後 3 時に佐藤さんご夫婦と面談。田中 和子さんとは 12 日連絡していません。タップひとつで電話できます。</p><div class="m"><img src="../img/shots/ja/home.jpg" width="640" height="1306" alt="アプリを開けば、今日やることはもう並んでいる。" loading="lazy" decoding="async"></div></div><div class="step" data-i="1"><div class="t">11:30<em>AI</em></div><h3>電話を切ったら、ひと言で記録。</h3><p>「保障を 1000 万円に上げたい。土曜日の午後 3 時にご主人と来る」——佐藤さんへの電話だと読み取り、土曜 15:00 を ToDo にします。</p><div class="m"><img src="../img/shots/ja/voice.jpg" width="640" height="1306" alt="電話を切ったら、ひと言で記録。" loading="lazy" decoding="async"></div></div><div class="step" data-i="2"><div class="t">15:00</div><h3>会う前に、顧客のすべてをひと目で。</h3><p>検討中の設計書、ご主人、20 日後の誕生日——過ぎると保険料が上がることも、前もってお知らせ済み。</p><div class="m"><img src="../img/shots/ja/client.jpg" width="640" height="1306" alt="会う前に、顧客のすべてをひと目で。" loading="lazy" decoding="async"></div></div><div class="step" data-i="3"><div class="t">18:00<em>AI</em></div><h3>今日のこと、ワンタップで要約。</h3><p>誰に催促し、誰に連絡し、次に何をするか。Apple Intelligence が iPhone の中で整理します。</p><div class="m"><img src="../img/shots/ja/summary.jpg" width="640" height="1306" alt="今日のこと、ワンタップで要約。" loading="lazy" decoding="async"></div></div><div class="step" data-i="4"><div class="t">21:00</div><h3>今年の収入は、ひとつの数字で。</h3><p>売上とあなた自身の収入は別々に集計。商談中の分は含みません。</p><div class="m"><img src="../img/shots/ja/income.jpg" width="640" height="1306" alt="今年の収入は、ひとつの数字で。" loading="lazy" decoding="async"></div></div></div><div class="stage"><div class="stack"><img class="on" src="../img/shots/ja/home.jpg" width="640" height="1306" alt="アプリを開けば、今日やることはもう並んでいる。" loading="lazy" decoding="async"><img src="../img/shots/ja/voice.jpg" width="640" height="1306" alt="電話を切ったら、ひと言で記録。" loading="lazy" decoding="async"><img src="../img/shots/ja/client.jpg" width="640" height="1306" alt="会う前に、顧客のすべてをひと目で。" loading="lazy" decoding="async"><img src="../img/shots/ja/summary.jpg" width="640" height="1306" alt="今日のこと、ワンタップで要約。" loading="lazy" decoding="async"><img src="../img/shots/ja/income.jpg" width="640" height="1306" alt="今年の収入は、ひとつの数字で。" loading="lazy" decoding="async"></div></div></div>
+</div></section>
+<section id="ai" class="ai-sec"><div class="wrap">
+  <div class="head"><div class="eyebrow">Apple Intelligence</div><h2>一緒に<span class="ai">考えてくれる</span>顧客手帳。</h2><p>話すだけ、書くだけ。どの顧客か、何を求めているか、次はいつ連絡するか——すべて iPhone の中で整理します。</p></div>
+  <div class="grid ai-grid">
+    <div class="tile big"><div class="tx"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></div><h3>ひと言で、記録完了。</h3><p>電話を切ったら iPhone にひと言。どの顧客か、どう連絡したかを読み取り、「土曜日の午後3時」を時刻付きの ToDo にします。確認して保存するだけ。</p></div>
+      <img src="../img/shots/ja/voice-card.jpg" width="640" height="1306" alt="ひと言で、記録完了。" loading="lazy" decoding="async"></div>
+    <div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 15v4M17 17h4"/></svg></div><h3>ワンタップで要約</h3><p>どこまで話が進んだか、何で止まっているか、次に何をするか。会う前にひと目で。</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 6h17v12h-17zM3.5 7l8.5 6 8.5-6"/></svg></div><h3>メッセージを下書き</h3><p>近況伺い、入金のお願い、誕生日のお祝い。顧客に合わせて書き、ワンタップで顧客の言語に翻訳も。</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 1 0 14a7 7 0 0 1 0-14zM20.5 20.5l-4.5-4.5"/></svg></div><h3>記録からニーズを発見</h3><p>会話に出てきた予算や好みを提案にまとめ、タップで顧客情報に追加。</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9.5L5 19.5V16H4z"/></svg></div><h3>意味で顧客を検索</h3><p>「先月 SUV を見て、まだ買っていない人」——話すように検索できます。</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l4.2-1L19 8.2 15.8 5 5 15.8zM13.8 7l3.2 3.2"/></svg></div><h3>セールスポイントを作成</h3><p>車や物件を登録すると、入力した情報からセールスポイントを書き出し。コピーしてすぐ送れます。</p></div>
+  </div>
+  <p class="note">インテリジェンス機能は Apple Intelligence を使い、iPhone 上で動作します。顧客データはアップロードされません。Apple Intelligence 対応の iPhone が必要です。非対応の機種でも、音声記録・ルールによる提案・テンプレートの要約は使えます。</p>
+</div></section>
+<section id="industries"><div class="wrap">
+  <div class="head"><div class="eyebrow">11 の業種</div><h2>あなたの業界の言葉で。</h2><p>業種を選ぶと、呼び方・顧客情報・リマインダーがなじみのある形に。集計・リマインダー・入金の仕組みはどの業種も共通で、同じように正確です。</p></div>
+  <div class="tabs"><div class="bar" role="tablist" aria-label="業種"><button role="tab" id="tab-insurance" aria-controls="panel-insurance" aria-selected="true">保険</button><button role="tab" id="tab-car" aria-controls="panel-car" aria-selected="false" tabindex="-1">新車</button><button role="tab" id="tab-usedcar" aria-controls="panel-usedcar" aria-selected="false" tabindex="-1">中古車</button><button role="tab" id="tab-realestate" aria-controls="panel-realestate" aria-selected="false" tabindex="-1">不動産</button><button role="tab" id="tab-finance" aria-controls="panel-finance" aria-selected="false" tabindex="-1">金融</button><button role="tab" id="tab-media" aria-controls="panel-media" aria-selected="false" tabindex="-1">メディア・広告</button><button role="tab" id="tab-services" aria-controls="panel-services" aria-selected="false" tabindex="-1">サービス・プロジェクト</button><button role="tab" id="tab-wholesale" aria-controls="panel-wholesale" aria-selected="false" tabindex="-1">卸売</button><button role="tab" id="tab-beauty" aria-controls="panel-beauty" aria-selected="false" tabindex="-1">美容・ケア</button><button role="tab" id="tab-other" aria-controls="panel-other" aria-selected="false" tabindex="-1">その他</button></div></div>
+  <div class="panels">
+    <div class="panel active" role="tabpanel" id="panel-insurance" aria-labelledby="tab-insurance">
+      <div class="txt"><div class="name">保険</div>
+        <div class="terms"><span class="q">設計書</span><i aria-hidden="true">→</i><span class="s">契約成立</span></div>
+        <p class="desc">保険契約・更新・家族の保障を、ひとりの顧客にまとめて。</p><ul><li>更新時期をお知らせし、毎年の払い込みを記録</li><li>家族を関連付け：誰が何に加入し、何が足りないか</li><li>誕生日の前に加入をおすすめ（過ぎると保険料が上がる）</li><li>健康告知をメモ。審査が必要なら事前審査をお知らせ</li><li>同じナンバーなら、前回の自動車保険を自動で照合</li><li>設計書の要約や契約内容の確認書をワンタップで共有</li></ul></div>
+      <div class="shot"><img src="../img/shots/ja/ind-Insurance.jpg" width="640" height="1306" alt="保険" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-car" aria-labelledby="tab-car">
+      <div class="txt"><div class="name">新車</div>
+        <div class="terms"><span class="q">見込み</span><i aria-hidden="true">→</i><span class="s">成約</span></div>
+        <p class="desc">来店から見積、納車、初回点検まで。</p><ul><li>車種ライブラリ：車種で見積、台数で実績を確認</li><li>支払総額：登録・保険・オプションも一緒に計算</li><li>希望ブランド・下取り・支払方法をまとめて記録</li><li>納車後の初回点検・入庫・毎年の保険更新をお知らせ</li><li>法人・フリートの台数見積</li><li>1 台ごとの固定手数料で、手取りがひと目で</li></ul></div>
+      <div class="shot"><img src="../img/shots/ja/ind-Car.jpg" width="640" height="1306" alt="新車" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-usedcar" aria-labelledby="tab-usedcar">
+      <div class="txt"><div class="name">中古車</div>
+        <div class="terms"><span class="q">見込み</span><i aria-hidden="true">→</i><span class="s">成約</span></div>
+        <p class="desc">1 台ずつ在庫として管理。誰が欲しがっているかもひと目で。</p><ul><li>在庫日数を表示し、長く残ればお知らせ</li><li>仕入価格と利益を自動計算</li><li>顧客の希望に合う車を自動で一覧表示</li><li>売却希望の顧客の車をワンタップで在庫に追加</li><li>手付金・残金の分割入金。未回収は目立つ表示</li><li>売れたら、ほかの見込み客は自動で「他の方に売却」に</li></ul></div>
+      <div class="shot"><img src="../img/shots/ja/ind-UsedCar.jpg" width="640" height="1306" alt="中古車" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-realestate" aria-labelledby="tab-realestate">
+      <div class="txt"><div class="name">不動産</div>
+        <div class="terms"><span class="q">関心あり</span><i aria-hidden="true">→</i><span class="s">成約</span></div>
+        <p class="desc">物件・オーナー・内見をまとめて、件数で実績を確認。</p><ul><li>間取り・エリア・予算が合う物件を自動でおすすめ</li><li>オーナー・大家を物件と関連付け</li><li>売買と賃貸で手数料を別々に計算</li><li>契約満了前にお知らせし、更新を逃さない</li><li>部屋番号やオーナーの最低価格は自分だけに表示</li><li>地図付きの物件チラシをワンタップで作成</li></ul></div>
+      <div class="shot"><img src="../img/shots/ja/ind-RealEstate.jpg" width="640" height="1306" alt="不動産" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-finance" aria-labelledby="tab-finance">
+      <div class="txt"><div class="name">金融</div>
+        <div class="terms"><span class="q">見込み</span><i aria-hidden="true">→</i><span class="s">成約</span></div>
+        <p class="desc">ローンと資産運用を分けて記録。合算しません。</p><ul><li>融資額と購入額を別々に集計</li><li>信用情報やリスク許容度を目立つ表示。リスクが合わなければ警告</li><li>金利・最低額・運用期間を商品に記録し、ワンタップでコピー</li><li>満期前に再投資をお知らせ</li><li>金利から年間の利息・収益を試算</li><li>手数料の入金をワンタップで記録</li></ul></div>
+      <div class="shot"><img src="../img/shots/ja/ind-Finance.jpg" width="640" height="1306" alt="金融" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-media" aria-labelledby="tab-media">
+      <div class="txt"><div class="name">メディア・広告</div>
+        <div class="terms"><span class="q">提案</span><i aria-hidden="true">→</i><span class="s">契約</span></div>
+        <p class="desc">ブランドごとに、提案・担当者・出稿をまとめて。</p><ul><li>ブランドページ：提案・担当者・素材・動きが一画面に</li><li>分割出稿：ひとつの提案を複数期間・複数地域で</li><li>予備の提案は集計に含めない</li><li>画像や動画の素材を提案と一緒に保存</li><li>契約後は期ごとに入金。期日前は催促しない</li><li>ブランドの要約：何が止まっていて、次に何をするか</li></ul></div>
+      <div class="shot"><img src="../img/shots/ja/ind-Media.jpg" width="640" height="1306" alt="メディア・広告" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-services" aria-labelledby="tab-services">
+      <div class="txt"><div class="name">サービス・プロジェクト</div>
+        <div class="terms"><span class="q">見積</span><i aria-hidden="true">→</i><span class="s">契約</span></div>
+        <p class="desc">プロジェクトごとに 1 ページ：工程・検収・入金。</p><ul><li>工程の検収後に初めて未収として計上</li><li>追加・減額をいつでも記録</li><li>月額・四半期の契約は満了前に更新をお知らせ</li><li>現場の住所・担当者・契約書をプロジェクトにまとめて</li><li>工程バーで、どこが止まっているかひと目で</li><li>協業確認書をワンタップで共有</li></ul></div>
+      <div class="shot"><img src="../img/shots/ja/ind-Services.jpg" width="640" height="1306" alt="サービス・プロジェクト" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-wholesale" aria-labelledby="tab-wholesale">
+      <div class="txt"><div class="name">卸売</div>
+        <div class="terms"><span class="q">見積</span><i aria-hidden="true">→</i><span class="s">注文</span></div>
+        <p class="desc">常連の「前回と同じで」をワンタップで。支払期日もお知らせ。</p><ul><li>前回の商品・数量・価格をワンタップで入力</li><li>月末締め・30 日・60 日の支払条件で期日をお知らせ</li><li>複数の注文をまとめて請求書に</li><li>最低注文数を下回れば警告。在庫状況もすぐ更新</li><li>顧客の仕入れサイクルで補充をお知らせ</li><li>請求書の発行をワンタップで記録</li></ul></div>
+      <div class="shot"><img src="../img/shots/ja/ind-Products.jpg" width="640" height="1306" alt="卸売" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-beauty" aria-labelledby="tab-beauty">
+      <div class="txt"><div class="name">美容・ケア</div>
+        <div class="terms"><span class="q">見込み</span><i aria-hidden="true">→</i><span class="s">成約</span></div>
+        <p class="desc">回数券やプリペイドを、来店のたびに 1 回ずつ消化。</p><ul><li>残り回数や残高がひと目で</li><li>来店時にワンタップで消化。残りわずかで更新をお知らせ</li><li>禁忌やアレルギーを目立つ表示。おすすめからも除外</li><li>ケアの周期で「そろそろ来店」をお知らせ</li><li>有効期限の 1 か月前にお知らせ</li><li>歩合を自動計算し、手取りがはっきり</li></ul></div>
+      <div class="shot"><img src="../img/shots/ja/ind-Beauty.jpg" width="640" height="1306" alt="美容・ケア" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-other" aria-labelledby="tab-other">
+      <div class="txt"><div class="name">その他</div>
+        <div class="terms"><span class="q">見込み</span><i aria-hidden="true">→</i><span class="s">成約</span></div>
+        <p class="desc">業種が見つからない？呼び方も項目も自分で決められます。</p><ul><li>売るものの呼び方、成約の呼び方を自分で</li><li>同じ商品を繰り返し売る／毎回オーダーメイド、どちらにも</li><li>顧客について記録する項目を選べる</li><li>見積・成約・分割入金、機能はすべてそろう</li><li>音声・リマインダー・要約もそのまま使える</li><li>業種を切り替えても、データは業種ごとに保存</li></ul></div>
+      <div class="shot"><img src="../img/shots/ja/ind-Other.jpg" width="640" height="1306" alt="その他" loading="lazy" decoding="async"></div>
+    </div></div>
+</div></section>
+<section id="simple"><div class="wrap">
+  <div class="head"><div class="eyebrow">シンプル</div><h2>開けば、すぐ使える。</h2><p>研修が必要なシステムではありません。初めての人でも、5 分で最初の顧客を記録できます。</p></div>
+  <div class="grid two"><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 11.5a3.75 3.75 0 1 0 0-7.5a3.75 3.75 0 0 0 0 7.5zM4.5 20.5c.9-3.6 3.9-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></div><h3>登録不要</h3><p>アカウントもパスワードもなし。アプリを開いて業種を選べば始められます。</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></svg></div><h3>業種に合わせて自動設定</h3><p>呼び方・顧客項目・フォロー間隔・手数料の方式まで、業種に合わせた初期値に。</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.6-6.6z"/></svg></div><h3>メッセージのように記録</h3><p>ひと言書いて送信するだけ。ToDo・添付・見積も同じ入力欄から。</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></div><h3>ボタンはひとつ</h3><p>右下のボタン：タップで話す、長押しで顧客・ToDo・商品を新規作成。</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3.5h12.5a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H5zM11.5 11a2.4 2.4 0 1 0 0-4.8a2.4 2.4 0 0 0 0 4.8zM7.8 16.8c.8-1.9 2.1-2.8 3.7-2.8s2.9.9 3.7 2.8"/></svg></div><h3>顧客をまとめて取り込み</h3><p>連絡先・名刺・Excel から読み込めるので、打ち直しは不要。</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.8 1.8H4.2zM10 21h4"/></svg></div><h3>開かなくてもわかる</h3><p>ウィジェットとロック画面で、今日やることとフォローすべき人がひと目で。</p></div></div>
+</div></section>
+<section id="looks"><div class="wrap">
+  <div class="head"><div class="eyebrow">ダークとライト</div><h2>昼も夜も、見やすく。</h2><p>システム設定に合わせて自動で切り替え。アクセントカラーは 8 色から。見ていて心地よいから、毎日開きたくなります。</p></div>
+  <div class="pair">
+    <figure><img src="../img/shots/ja/home.jpg" width="640" height="1306" alt="ダーク" loading="lazy" decoding="async"><figcaption>ダーク</figcaption></figure>
+    <figure><img src="../img/shots/ja/home-light.jpg" width="640" height="1306" alt="ライト" loading="lazy" decoding="async"><figcaption>ライト</figcaption></figure>
+  </div>
+</div></section>
+<section id="privacy"><div class="wrap">
+  <div class="head"><div class="eyebrow">プライバシー</div><h2>あなたの顧客は、あなただけのもの。</h2><p>顧客は営業の財産です。データはあなた自身の iCloud に保存され、私たちには見えません。</p></div>
+  <div class="privacy">
+    <div class="pshot"><img src="../img/shots/ja/privacy.jpg" width="640" height="1306" alt="あなたの顧客は、あなただけのもの。" loading="lazy" decoding="async"></div>
+    <ul class="plist"><li><b>あなた自身の iCloud に保存</b><span>顧客データはあなたのデバイスとあなたの iCloud の間だけで同期され、私たちのサーバーは通りません。</span></li><li><b>トラッキングなし、広告なし</b><span>利用データを収集せず、誰にも売りません。</span></li><li><b>インテリジェンスは iPhone の中で</b><span>要約・音声・メッセージ作成はすべて iPhone 上で行われ、内容はアップロードされません。</span></li><li><b>Face ID ロック</b><span>開くときに認証し、バックグラウンドでは画面を自動で隠します。</span></li><li><b>いつでも持ち出せる</b><span>サブスクリプションが終わってもデータはロックされず、いつでも書き出せます。削除しても 30 日以内なら元に戻せます。</span></li></ul>
+  </div>
+</div></section>
+<section id="more"><div class="wrap">
+  <div class="head"><div class="eyebrow">ほかにも</div><h2>営業の毎日に役立つ、小さなこと。</h2></div>
+  <div class="grid two"><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 3.5h3.3l1.7 4.4-2.2 1.4a11.5 11.5 0 0 0 6.4 6.4l1.4-2.2 4.4 1.7v3.3a1.6 1.6 0 0 1-1.7 1.6A15.5 15.5 0 0 1 3.9 5.2 1.6 1.6 0 0 1 5.5 3.5z"/></svg></div><h3>通話のあとに記録</h3><p>アプリから電話をかけると、切ったあとダイナミックアイランドが記録をうながします。</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8.5L19 7.5V21H6zM14 3v5h5M9 13h7M9 16.5h5"/></svg></div><h3>見積書・成約書</h3><p>正式な書類や宣伝用のチラシを作って、顧客に送れます。</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6.5h18v11H3zM12 14.8a2.8 2.8 0 1 0 0-5.6a2.8 2.8 0 0 0 0 5.6zM6 9.5v5M18 9.5v5"/></svg></div><h3>分割入金と支払条件</h3><p>手付金・残金・月末締め。誰がいくら未払いで、いつが期日か、はっきり。</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1 0 18a9 9 0 0 1 0-18zM12 7.5a4.5 4.5 0 1 1 0 9a4.5 4.5 0 0 1 0-9zM12 11.2a.8.8 0 1 1 0 1.6a.8.8 0 0 1 0-1.6z"/></svg></div><h3>売上目標</h3><p>月・四半期・年で目標を設定。達成した瞬間に花火が上がります。</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1 0 18a9 9 0 0 1 0-18zM3 12h18M12 3c2.8 2.6 2.8 15.4 0 18M12 3c-2.8 2.6-2.8 15.4 0 18"/></svg></div><h3>5 つの言語</h3><p>日本語・英語・中国語（簡体・繁体）・韓国語。通貨も選べます。</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 10.5h14v10H5zM8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></div><h3>ひとりで使える</h3><p>会社の導入も管理者も不要。あなたの顧客手帳は、あなただけのもの。</p></div></div>
+</div></section>
+<section class="closing" id="download"><div class="wrap">
+  <img class="appicon" src="../img/icon.png" width="96" height="96" alt="">
+  <h2>すべての顧客を、<br class="m"><em>覚えている。</em></h2><p>無料でダウンロード。顧客 20 人までずっと無料。</p><div class="cta"><span class="btn fill" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.62c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.19-1.73-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.74 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.87.69 1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.32-.89-2.34-3.53zM14.18 6.15c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.55 1.31-.56.65-1.05 1.68-.92 2.67.97.08 1.96-.49 2.57-1.22z"/></svg> App Store · 近日公開</span></div>
+</div></section>
+</main>
+  <footer>
+    <div class="wrap">
+      <span>© 2026 MemoPoint</span>
+      <nav>
+        <a href="privacy.html">プライバシーポリシー</a>
+        <a href="terms.html">利用規約</a>
+        <a href="support.html">サポート</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+
+</body>
+</html>

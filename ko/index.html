@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <title>MemoPoint: 고객 팔로업 노트 — 모든 고객을 기억합니다</title>
+  <meta name="description" content="영업하는 사람이 자신을 위해 쓰는 고객 노트. 한마디 말하면 기록되고, 팔로업과 수금 시점을 알려 줍니다. 진행 중인 건도 이번 달 수입도 한눈에. Apple Intelligence는 기기에서 실행되고, 데이터는 내 iCloud에.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MemoPoint">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="MemoPoint: 고객 팔로업 노트 — 모든 고객을 기억합니다">
+  <meta property="og:description" content="한마디면 기록 끝. 영업하는 사람을 위한 고객 노트.">
+  <meta property="og:url" content="https://memopoint.app/ko/">
+  <meta property="og:image" content="https://memopoint.app/img/icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="apple-itunes-app" content="app-id=6849217803">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="canonical" href="https://memopoint.app/ko/">
+  <link rel="alternate" hreflang="en" href="https://memopoint.app/">
+  <link rel="alternate" hreflang="zh-hans" href="https://memopoint.app/zh-hans/">
+  <link rel="alternate" hreflang="zh-hant" href="https://memopoint.app/zh-hant/">
+  <link rel="alternate" hreflang="ja" href="https://memopoint.app/ja/">
+  <link rel="alternate" hreflang="ko" href="https://memopoint.app/ko/">
+  <link rel="alternate" hreflang="x-default" href="https://memopoint.app/">
+  <script>
+    // 语言：只在默认（英文）页面上按浏览器语言 / 上次的选择自动跳到对应版本；直接打开其他语言的链接不跳
+    (function () {
+      var avail = {"en": "", "zh-hans": "zh-hans/", "zh-hant": "zh-hant/", "ja": "ja/", "ko": "ko/"}, cur = "ko", page = "", root = "../";
+      if (cur !== "en") return;
+      var saved = null; try { saved = localStorage.getItem("lang"); } catch (e) {}
+      function go(code) { if (code !== cur && avail[code] !== undefined) { location.replace(root + avail[code] + page + location.hash); return true; } return false; }
+      if (saved) { go(saved); return; }
+      var ls = navigator.languages || [navigator.language || ""];
+      for (var i = 0; i < ls.length; i++) {
+        var l = (ls[i] || "").toLowerCase(), c = l.split("-")[0];
+        if (c === "zh") c = /hant|tw|hk|mo/.test(l) && avail["zh-hant"] !== undefined ? "zh-hant" : "zh-hans";
+        if (c === cur) return;
+        if (go(c)) return;
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../style.css">
+
+</head>
+<body class="home">
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="../img/icon.png" alt="" width="22" height="22">MemoPoint</a>
+      <nav class="nav-links">
+        <a href="./#day">영업의 하루</a>
+        <a href="./#ai">인텔리전스</a>
+        <a href="./#industries">업종</a>
+        <a href="./#privacy">개인정보</a>
+        <a href="support.html">지원</a>
+      </nav>
+      <details class="lang-menu">
+        <summary aria-label="언어">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+          <span>한국어</span>
+        </summary>
+        <div class="lang-list" role="menu">
+          <a role="menuitem" href=".././" data-lang="en" lang="en">English</a>
+          <a role="menuitem" href="../zh-hans/./" data-lang="zh-hans" lang="zh-hans">简体中文</a>
+          <a role="menuitem" href="../zh-hant/./" data-lang="zh-hant" lang="zh-hant">繁體中文</a>
+          <a role="menuitem" href="../ja/./" data-lang="ja" lang="ja">日本語</a>
+          <a role="menuitem" href="../ko/./" data-lang="ko" aria-current="true" lang="ko">한국어</a>
+        </div>
+      </details>
+      <a class="get" href="./#download">다운로드</a>
+    </div>
+  </header>
+
+<main>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">MemoPoint</div>
+    <h1>모든 고객을,<br class="m"> <em>기억합니다.</em></h1>
+    <p class="sub">영업하는 사람이 자신을 위해 쓰는 고객 노트. <b>한마디 말하면 기록되고, 때가 되면 알려 줍니다.</b> 누구와 진행 중인지, 누가 수금 대상인지, 이번 달 얼마를 벌었는지 열면 바로 보입니다.</p>
+    <div class="cta"><span class="btn fill" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.62c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.19-1.73-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.74 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.87.69 1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.32-.89-2.34-3.53zM14.18 6.15c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.55 1.31-.56.65-1.05 1.68-.92 2.67.97.08 1.96-.49 2.57-1.22z"/></svg> App Store · 출시 예정</span><a class="link" href="#day">영업의 하루 보기</a></div>
+  </div>
+  <div class="trio">
+    <img class="side" src="../img/shots/ko/home.jpg" width="640" height="1306" alt="홈: 오늘 할 일" decoding="async">
+    <img class="center" src="../img/shots/ko/client.jpg" width="640" height="1306" alt="고객 페이지" decoding="async">
+    <img class="side" src="../img/shots/ko/log.jpg" width="640" height="1306" alt="팔로업 기록" decoding="async">
+  </div>
+</header>
+<section id="day"><div class="wrap">
+  <div class="head"><div class="eyebrow">영업의 하루</div><h2>아침부터 밤까지, 대신 기억합니다.</h2><p>보험 설계사 김민수 님의 하루. 고객 김지은 님이 오늘 오후 남편분과 함께 중대질병 설계안을 보러 옵니다.</p></div>
+  <div class="story"><div class="steps"><div class="step on" data-i="0"><div class="t">9:00</div><h3>앱을 열면 오늘 할 일이 이미 정리되어 있습니다.</h3><p>오후 3시 김지은 님 부부와 약속. 정영숙 님과는 12일째 연락이 없어 평소보다 깁니다. 탭 한 번으로 전화하세요.</p><div class="m"><img src="../img/shots/ko/home.jpg" width="640" height="1306" alt="앱을 열면 오늘 할 일이 이미 정리되어 있습니다." loading="lazy" decoding="async"></div></div><div class="step" data-i="1"><div class="t">11:30<em>AI</em></div><h3>전화를 끊으면, 한마디로 기록.</h3><p>"보장을 1억 원으로 올리고 싶고, 토요일 오후 3시에 남편분과 온대요." 김지은 님과의 통화라는 걸 알아보고, 토요일 15:00을 할 일로 만듭니다.</p><div class="m"><img src="../img/shots/ko/voice.jpg" width="640" height="1306" alt="전화를 끊으면, 한마디로 기록." loading="lazy" decoding="async"></div></div><div class="step" data-i="2"><div class="t">15:00</div><h3>만나기 전에, 고객의 모든 것을 한눈에.</h3><p>검토 중인 설계안, 남편분, 20일 뒤 생일까지. 생일이 지나면 보험료가 오른다는 것도 미리 알려 드렸습니다.</p><div class="m"><img src="../img/shots/ko/client.jpg" width="640" height="1306" alt="만나기 전에, 고객의 모든 것을 한눈에." loading="lazy" decoding="async"></div></div><div class="step" data-i="3"><div class="t">18:00<em>AI</em></div><h3>오늘 일을 탭 한 번으로 요약.</h3><p>누구에게 수금을 요청하고, 누구에게 안부를 묻고, 다음엔 무엇을 할지. Apple Intelligence가 iPhone 안에서 정리합니다.</p><div class="m"><img src="../img/shots/ko/summary.jpg" width="640" height="1306" alt="오늘 일을 탭 한 번으로 요약." loading="lazy" decoding="async"></div></div><div class="step" data-i="4"><div class="t">21:00</div><h3>올해 번 돈, 숫자 하나로.</h3><p>매출과 내 수입을 따로 집계하고, 진행 중인 건은 포함하지 않습니다.</p><div class="m"><img src="../img/shots/ko/income.jpg" width="640" height="1306" alt="올해 번 돈, 숫자 하나로." loading="lazy" decoding="async"></div></div></div><div class="stage"><div class="stack"><img class="on" src="../img/shots/ko/home.jpg" width="640" height="1306" alt="앱을 열면 오늘 할 일이 이미 정리되어 있습니다." loading="lazy" decoding="async"><img src="../img/shots/ko/voice.jpg" width="640" height="1306" alt="전화를 끊으면, 한마디로 기록." loading="lazy" decoding="async"><img src="../img/shots/ko/client.jpg" width="640" height="1306" alt="만나기 전에, 고객의 모든 것을 한눈에." loading="lazy" decoding="async"><img src="../img/shots/ko/summary.jpg" width="640" height="1306" alt="오늘 일을 탭 한 번으로 요약." loading="lazy" decoding="async"><img src="../img/shots/ko/income.jpg" width="640" height="1306" alt="올해 번 돈, 숫자 하나로." loading="lazy" decoding="async"></div></div></div>
+</div></section>
+<section id="ai" class="ai-sec"><div class="wrap">
+  <div class="head"><div class="eyebrow">Apple Intelligence</div><h2>함께 <span class="ai">생각해 주는</span> 고객 노트.</h2><p>말하거나 쓰기만 하세요. 어느 고객인지, 무엇을 원하는지, 언제 다시 연락할지 iPhone 안에서 정리해 드립니다.</p></div>
+  <div class="grid ai-grid">
+    <div class="tile big"><div class="tx"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></div><h3>한마디면, 기록 끝.</h3><p>전화를 끊고 iPhone에 한마디. 어느 고객과 어떻게 연락했는지 알아보고, '토요일 오후 3시'를 시간이 정해진 할 일로 만듭니다. 확인하고 저장만 누르세요.</p></div>
+      <img src="../img/shots/ko/voice-card.jpg" width="640" height="1306" alt="한마디면, 기록 끝." loading="lazy" decoding="async"></div>
+    <div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 15v4M17 17h4"/></svg></div><h3>탭 한 번으로 요약</h3><p>어디까지 이야기가 됐는지, 무엇이 막혀 있는지, 다음엔 무엇을 할지. 만나기 전에 한눈에.</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 6h17v12h-17zM3.5 7l8.5 6 8.5-6"/></svg></div><h3>메시지 초안 작성</h3><p>안부, 수금 요청, 생일 축하까지 고객에 맞게 쓰고, 탭 한 번으로 고객의 언어로 번역합니다.</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 1 0 14a7 7 0 0 1 0-14zM20.5 20.5l-4.5-4.5"/></svg></div><h3>기록에서 니즈 발견</h3><p>대화에 나온 예산과 선호를 제안으로 정리하고, 탭 한 번으로 고객 정보에 추가합니다.</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9.5L5 19.5V16H4z"/></svg></div><h3>의미로 고객 검색</h3><p>"지난달 SUV를 봤는데 아직 안 산 사람" 말하듯이 검색하세요.</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l4.2-1L19 8.2 15.8 5 5 15.8zM13.8 7l3.2 3.2"/></svg></div><h3>매물 소개 작성</h3><p>차나 매물을 등록하면 입력한 정보로 장점을 써 줍니다. 복사해서 바로 보내세요.</p></div>
+  </div>
+  <p class="note">인텔리전스 기능은 Apple Intelligence를 사용하며 iPhone에서 실행됩니다. 고객 데이터는 업로드되지 않습니다. Apple Intelligence를 지원하는 iPhone이 필요하며, 지원하지 않는 기기에서도 음성 기록, 규칙 기반 제안, 템플릿 요약은 사용할 수 있습니다.</p>
+</div></section>
+<section id="industries"><div class="wrap">
+  <div class="head"><div class="eyebrow">11개 업종</div><h2>우리 업계의 말로.</h2><p>업종을 고르면 용어, 고객 정보, 알림이 익숙한 모습으로 바뀝니다. 집계, 알림, 수금은 모든 업종이 같은 방식이라 어디서나 똑같이 정확합니다.</p></div>
+  <div class="tabs"><div class="bar" role="tablist" aria-label="업종"><button role="tab" id="tab-insurance" aria-controls="panel-insurance" aria-selected="true">보험</button><button role="tab" id="tab-car" aria-controls="panel-car" aria-selected="false" tabindex="-1">신차</button><button role="tab" id="tab-usedcar" aria-controls="panel-usedcar" aria-selected="false" tabindex="-1">중고차</button><button role="tab" id="tab-realestate" aria-controls="panel-realestate" aria-selected="false" tabindex="-1">부동산</button><button role="tab" id="tab-finance" aria-controls="panel-finance" aria-selected="false" tabindex="-1">금융</button><button role="tab" id="tab-media" aria-controls="panel-media" aria-selected="false" tabindex="-1">미디어·광고</button><button role="tab" id="tab-services" aria-controls="panel-services" aria-selected="false" tabindex="-1">서비스·프로젝트</button><button role="tab" id="tab-wholesale" aria-controls="panel-wholesale" aria-selected="false" tabindex="-1">도매</button><button role="tab" id="tab-beauty" aria-controls="panel-beauty" aria-selected="false" tabindex="-1">뷰티·케어</button><button role="tab" id="tab-other" aria-controls="panel-other" aria-selected="false" tabindex="-1">기타</button></div></div>
+  <div class="panels">
+    <div class="panel active" role="tabpanel" id="panel-insurance" aria-labelledby="tab-insurance">
+      <div class="txt"><div class="name">보험</div>
+        <div class="terms"><span class="q">설계안</span><i aria-hidden="true">→</i><span class="s">계약 체결</span></div>
+        <p class="desc">보험 계약, 갱신, 가족 보장을 한 사람에게 모아서.</p><ul><li>갱신 시점을 알려 주고 해마다 납입 여부를 기록</li><li>가족 연결: 누가 무엇에 가입했고 무엇이 부족한지</li><li>생일 전에 가입 알림 (생일이 지나면 보험료 인상)</li><li>건강 고지를 메모하고, 심사가 필요하면 사전 심사 알림</li><li>같은 차량 번호면 지난 자동차보험을 자동으로 찾아 줌</li><li>설계안 요약과 계약 확인서를 탭 한 번으로 공유</li></ul></div>
+      <div class="shot"><img src="../img/shots/ko/ind-Insurance.jpg" width="640" height="1306" alt="보험" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-car" aria-labelledby="tab-car">
+      <div class="txt"><div class="name">신차</div>
+        <div class="terms"><span class="q">예상</span><i aria-hidden="true">→</i><span class="s">성사</span></div>
+        <p class="desc">방문부터 견적, 출고, 첫 점검까지.</p><ul><li>차종 라이브러리: 차종으로 견적, 대수로 실적 확인</li><li>실구매가: 등록, 보험, 용품까지 함께 계산</li><li>희망 브랜드, 기존 차량 처분, 결제 방식을 한곳에</li><li>출고 후 첫 점검, 입고, 매년 보험 갱신 알림</li><li>법인·플릿 대수 견적</li><li>대당 고정 수수료로 실수령액을 한눈에</li></ul></div>
+      <div class="shot"><img src="../img/shots/ko/ind-Car.jpg" width="640" height="1306" alt="신차" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-usedcar" aria-labelledby="tab-usedcar">
+      <div class="txt"><div class="name">중고차</div>
+        <div class="terms"><span class="q">예상</span><i aria-hidden="true">→</i><span class="s">성사</span></div>
+        <p class="desc">한 대 한 대를 재고로 관리하고, 누가 원하는지도 한눈에.</p><ul><li>재고 일수를 보여 주고 오래 남으면 알림</li><li>매입가와 이익 자동 계산</li><li>고객 조건에 맞는 차를 자동으로 목록화</li><li>판매 희망 고객의 차를 탭 한 번으로 재고에 추가</li><li>계약금·잔금 분할 수금, 미수금은 눈에 띄게</li><li>판매되면 다른 관심 고객은 자동으로 '다른 고객에게 판매'</li></ul></div>
+      <div class="shot"><img src="../img/shots/ko/ind-UsedCar.jpg" width="640" height="1306" alt="중고차" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-realestate" aria-labelledby="tab-realestate">
+      <div class="txt"><div class="name">부동산</div>
+        <div class="terms"><span class="q">관심 있음</span><i aria-hidden="true">→</i><span class="s">성사</span></div>
+        <p class="desc">매물, 집주인, 방문을 한곳에, 실적은 건수로.</p><ul><li>방 개수, 지역, 예산이 맞는 매물을 자동 추천</li><li>소유주·임대인을 매물과 연결</li><li>매매와 임대 수수료를 따로 계산</li><li>계약 만료 전에 알려 주어 재계약을 놓치지 않게</li><li>호수와 소유주 최저가는 나만 볼 수 있게</li><li>지도가 포함된 매물 포스터를 탭 한 번으로</li></ul></div>
+      <div class="shot"><img src="../img/shots/ko/ind-RealEstate.jpg" width="640" height="1306" alt="부동산" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-finance" aria-labelledby="tab-finance">
+      <div class="txt"><div class="name">금융</div>
+        <div class="terms"><span class="q">예상</span><i aria-hidden="true">→</i><span class="s">성사</span></div>
+        <p class="desc">대출과 투자를 따로 기록하고, 합산하지 않습니다.</p><ul><li>대출액과 가입액을 따로 집계</li><li>신용 상태와 투자 성향을 눈에 띄게, 위험 등급이 맞지 않으면 경고</li><li>금리, 최소 가입액, 기간을 상품에 기록하고 탭 한 번으로 복사</li><li>만기 전에 재투자 알림</li><li>금리로 연간 이자·수익 추정</li><li>수수료 입금을 탭 한 번으로 표시</li></ul></div>
+      <div class="shot"><img src="../img/shots/ko/ind-Finance.jpg" width="640" height="1306" alt="금융" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-media" aria-labelledby="tab-media">
+      <div class="txt"><div class="name">미디어·광고</div>
+        <div class="terms"><span class="q">제안</span><i aria-hidden="true">→</i><span class="s">계약</span></div>
+        <p class="desc">브랜드별로 제안, 담당자, 집행을 한곳에.</p><ul><li>브랜드 페이지: 제안, 담당자, 소재, 활동을 한 화면에</li><li>분할 집행: 하나의 제안을 여러 기간·지역으로</li><li>예비 제안은 집계에서 제외</li><li>이미지·영상 소재를 제안과 함께 저장</li><li>계약 후 기간별 수금, 기한 전에는 독촉하지 않음</li><li>브랜드 요약: 무엇이 막혔고 다음엔 무엇을 할지</li></ul></div>
+      <div class="shot"><img src="../img/shots/ko/ind-Media.jpg" width="640" height="1306" alt="미디어·광고" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-services" aria-labelledby="tab-services">
+      <div class="txt"><div class="name">서비스·프로젝트</div>
+        <div class="terms"><span class="q">견적</span><i aria-hidden="true">→</i><span class="s">계약</span></div>
+        <p class="desc">프로젝트마다 한 페이지: 단계, 검수, 수금.</p><ul><li>단계 검수 후에야 미수금으로 계산</li><li>추가·감액을 언제든 기록</li><li>월·분기 계약은 만료 전에 갱신 알림</li><li>현장 주소, 담당자, 계약서를 프로젝트에 모아서</li><li>공정 바로 어느 단계가 막혔는지 한눈에</li><li>협업 확인서를 탭 한 번으로 공유</li></ul></div>
+      <div class="shot"><img src="../img/shots/ko/ind-Services.jpg" width="640" height="1306" alt="서비스·프로젝트" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-wholesale" aria-labelledby="tab-wholesale">
+      <div class="txt"><div class="name">도매</div>
+        <div class="terms"><span class="q">견적</span><i aria-hidden="true">→</i><span class="s">주문</span></div>
+        <p class="desc">단골의 '지난번과 같이'를 탭 한 번으로, 결제일도 알림.</p><ul><li>지난 주문의 상품, 수량, 가격을 탭 한 번으로 입력</li><li>월말 정산, 30일·60일 결제 조건으로 기한 알림</li><li>여러 주문을 합쳐 거래명세서 발행</li><li>최소 주문량 미달 경고, 재고 상태도 바로 수정</li><li>고객의 매입 주기에 맞춰 재주문 알림</li><li>세금계산서 발행을 탭 한 번으로 기록</li></ul></div>
+      <div class="shot"><img src="../img/shots/ko/ind-Products.jpg" width="640" height="1306" alt="도매" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-beauty" aria-labelledby="tab-beauty">
+      <div class="txt"><div class="name">뷰티·케어</div>
+        <div class="terms"><span class="q">예상</span><i aria-hidden="true">→</i><span class="s">성사</span></div>
+        <p class="desc">횟수권과 선불권을 방문할 때마다 한 번씩 차감.</p><ul><li>남은 횟수와 잔액을 한눈에</li><li>방문 시 탭 한 번으로 차감, 얼마 안 남으면 재구매 알림</li><li>금기·알레르기를 눈에 띄게, 추천에서도 제외</li><li>관리 주기에 맞춰 '방문할 때가 됐어요' 알림</li><li>유효기간 한 달 전에 알림</li><li>인센티브 자동 계산으로 실수령액이 분명하게</li></ul></div>
+      <div class="shot"><img src="../img/shots/ko/ind-Beauty.jpg" width="640" height="1306" alt="뷰티·케어" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-other" aria-labelledby="tab-other">
+      <div class="txt"><div class="name">기타</div>
+        <div class="terms"><span class="q">예상</span><i aria-hidden="true">→</i><span class="s">성사</span></div>
+        <p class="desc">업종이 없나요? 용어도 항목도 직접 정하세요.</p><ul><li>파는 것과 성사를 부르는 이름을 직접 정하기</li><li>같은 상품 반복 판매 / 매번 맞춤 제작, 둘 다 가능</li><li>고객에 대해 기록할 항목 선택</li><li>견적, 성사, 분할 수금까지 기능은 그대로</li><li>음성, 알림, 요약도 그대로</li><li>업종을 바꿔도 데이터는 업종별로 따로 보관</li></ul></div>
+      <div class="shot"><img src="../img/shots/ko/ind-Other.jpg" width="640" height="1306" alt="기타" loading="lazy" decoding="async"></div>
+    </div></div>
+</div></section>
+<section id="simple"><div class="wrap">
+  <div class="head"><div class="eyebrow">간단함</div><h2>열면 바로 쓸 수 있습니다.</h2><p>교육이 필요한 시스템이 아닙니다. 처음 써 보는 사람도 5분이면 첫 고객을 기록합니다.</p></div>
+  <div class="grid two"><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 11.5a3.75 3.75 0 1 0 0-7.5a3.75 3.75 0 0 0 0 7.5zM4.5 20.5c.9-3.6 3.9-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></div><h3>가입 불필요</h3><p>계정도 비밀번호도 없습니다. 앱을 열고 업종을 고르면 시작.</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></svg></div><h3>업종에 맞게 자동 설정</h3><p>용어, 고객 항목, 팔로업 간격, 수수료 방식까지 업종에 맞는 기본값으로.</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.6-6.6z"/></svg></div><h3>메시지처럼 기록</h3><p>한 줄 쓰고 보내기. 할 일, 첨부, 견적도 같은 입력창에서.</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></div><h3>버튼 하나</h3><p>오른쪽 아래: 탭하면 말하기, 길게 누르면 고객·할 일·상품 새로 만들기.</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3.5h12.5a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H5zM11.5 11a2.4 2.4 0 1 0 0-4.8a2.4 2.4 0 0 0 0 4.8zM7.8 16.8c.8-1.9 2.1-2.8 3.7-2.8s2.9.9 3.7 2.8"/></svg></div><h3>고객을 한 번에 가져오기</h3><p>연락처, 명함, Excel에서 불러오니 다시 입력할 필요가 없습니다.</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.8 1.8H4.2zM10 21h4"/></svg></div><h3>열지 않아도 압니다</h3><p>위젯과 잠금 화면에서 오늘 할 일과 팔로업할 사람을 한눈에.</p></div></div>
+</div></section>
+<section id="looks"><div class="wrap">
+  <div class="head"><div class="eyebrow">다크와 라이트</div><h2>낮에도 밤에도 편안하게.</h2><p>시스템 설정에 맞춰 자동으로 바뀌고, 강조 색상은 8가지 중에서 고를 수 있습니다. 보기 좋아야 매일 열게 되니까요.</p></div>
+  <div class="pair">
+    <figure><img src="../img/shots/ko/home.jpg" width="640" height="1306" alt="다크" loading="lazy" decoding="async"><figcaption>다크</figcaption></figure>
+    <figure><img src="../img/shots/ko/home-light.jpg" width="640" height="1306" alt="라이트" loading="lazy" decoding="async"><figcaption>라이트</figcaption></figure>
+  </div>
+</div></section>
+<section id="privacy"><div class="wrap">
+  <div class="head"><div class="eyebrow">개인정보</div><h2>내 고객은 나만의 것.</h2><p>고객은 영업의 밑천입니다. 데이터는 내 iCloud에 저장되고, 저희는 볼 수 없습니다.</p></div>
+  <div class="privacy">
+    <div class="pshot"><img src="../img/shots/ko/privacy.jpg" width="640" height="1306" alt="내 고객은 나만의 것." loading="lazy" decoding="async"></div>
+    <ul class="plist"><li><b>내 iCloud에 저장</b><span>고객 데이터는 내 기기와 내 iCloud 사이에서만 동기화되며, 저희 서버를 거치지 않습니다.</span></li><li><b>추적 없음, 광고 없음</b><span>사용 데이터를 수집하지 않고, 누구에게도 팔지 않습니다.</span></li><li><b>인텔리전스는 iPhone 안에서</b><span>요약, 음성, 메시지 작성은 모두 iPhone에서 이루어지며 내용은 업로드되지 않습니다.</span></li><li><b>Face ID 잠금</b><span>열 때 인증하고, 백그라운드로 가면 화면을 자동으로 가립니다.</span></li><li><b>언제든 가져갈 수 있게</b><span>구독이 끝나도 데이터는 잠기지 않고 언제든 내보낼 수 있습니다. 삭제해도 30일 안에는 복구할 수 있습니다.</span></li></ul>
+  </div>
+</div></section>
+<section id="more"><div class="wrap">
+  <div class="head"><div class="eyebrow">그리고 더</div><h2>매일 쓰게 되는 작은 기능들.</h2></div>
+  <div class="grid two"><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 3.5h3.3l1.7 4.4-2.2 1.4a11.5 11.5 0 0 0 6.4 6.4l1.4-2.2 4.4 1.7v3.3a1.6 1.6 0 0 1-1.7 1.6A15.5 15.5 0 0 1 3.9 5.2 1.6 1.6 0 0 1 5.5 3.5z"/></svg></div><h3>통화 후 기록</h3><p>앱에서 전화를 걸면, 끊은 뒤 Dynamic Island가 기록하라고 알려 줍니다.</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8.5L19 7.5V21H6zM14 3v5h5M9 13h7M9 16.5h5"/></svg></div><h3>견적서·계약서</h3><p>정식 문서나 홍보 포스터를 만들어 고객에게 보내세요.</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6.5h18v11H3zM12 14.8a2.8 2.8 0 1 0 0-5.6a2.8 2.8 0 0 0 0 5.6zM6 9.5v5M18 9.5v5"/></svg></div><h3>분할 수금과 결제 조건</h3><p>계약금, 잔금, 월말 정산. 누가 얼마를 남겼고 언제가 기한인지 분명하게.</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1 0 18a9 9 0 0 1 0-18zM12 7.5a4.5 4.5 0 1 1 0 9a4.5 4.5 0 0 1 0-9zM12 11.2a.8.8 0 1 1 0 1.6a.8.8 0 0 1 0-1.6z"/></svg></div><h3>판매 목표</h3><p>월·분기·연 단위로 목표를 세우고, 달성하는 순간 불꽃놀이가 터집니다.</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1 0 18a9 9 0 0 1 0-18zM3 12h18M12 3c2.8 2.6 2.8 15.4 0 18M12 3c-2.8 2.6-2.8 15.4 0 18"/></svg></div><h3>5개 언어</h3><p>한국어, 영어, 일본어, 중국어 간체·번체. 통화도 고를 수 있습니다.</p></div><div class="tile"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 10.5h14v10H5zM8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></div><h3>혼자 쓰기에 충분</h3><p>회사 도입도 관리자도 필요 없습니다. 내 고객 노트는 나만의 것.</p></div></div>
+</div></section>
+<section class="closing" id="download"><div class="wrap">
+  <img class="appicon" src="../img/icon.png" width="96" height="96" alt="">
+  <h2>모든 고객을,<br class="m"> <em>기억합니다.</em></h2><p>무료로 다운로드하세요. 고객 20명까지는 계속 무료입니다.</p><div class="cta"><span class="btn fill" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.62c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.19-1.73-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.74 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.87.69 1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.32-.89-2.34-3.53zM14.18 6.15c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.55 1.31-.56.65-1.05 1.68-.92 2.67.97.08 1.96-.49 2.57-1.22z"/></svg> App Store · 출시 예정</span></div>
+</div></section>
+</main>
+  <footer>
+    <div class="wrap">
+      <span>© 2026 MemoPoint</span>
+      <nav>
+        <a href="privacy.html">개인정보 처리방침</a>
+        <a href="terms.html">이용약관</a>
+        <a href="support.html">지원</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+
+</body>
+</html>
